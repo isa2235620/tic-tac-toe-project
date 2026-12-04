@@ -23,3 +23,6 @@ _Avoid_: cell, tile, box.
 
 **History**: the list of all completed games, saved in `data/history.txt`.
 _Avoid_: results log, scoreboard.
+
+**Result**: how a game stands: "In progress", "X wins", "O wins", or "Draw". It is never saved; it is worked out again from the moves.
+_Avoid_: outcome, score.

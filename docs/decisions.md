@@ -52,3 +52,23 @@ Newest at the bottom. Template:
 **Decided:** A game matches a player filter if that name was X or O, compared with `equalsIgnoreCase`. A blank player box means "any player". The mode filter is All / 2 Players / Vs Computer.
 **Why:** Matching the whole name keeps the totals accurate (so "Al" does not count Alex's games).
 **Other options:** Partial matching ("Is" matches "Isabelle").
+
+## D10: One `Game` class for the current game and for history entries
+**Decided:** A completed game in the history is the same `Game` object, just finished. There is no separate record class.
+**Why:** A finished `Game` already holds the names, mode, moves, and result, so a second class would only duplicate them and add one more class to explain.
+**Other options:** A separate `GameRecord` class for history entries.
+
+## D11: Save only the mode, names, and moves; rebuild everything else
+**Decided:** Each saved game is one line `mode|xName|oName|moves`. On load, the board, the turn, and the result are rebuilt by replaying the moves through `Game.makeMove`.
+**Why:** With one source of truth, the saved result can never disagree with the moves, and loading reuses tested code.
+**Other options:** Also saving the board and the result.
+
+## D12: The UI calls save; the file store takes a folder name
+**Decided:** `GameWindow` calls `GameFileStore` after each move and when a game ends. `GameManager` knows nothing about files. `GameFileStore` is created with a folder name (`"data"` in the app, a test folder in tests).
+**Why:** Tests can play whole games through `GameManager` without touching the real save files.
+**Other options:** `GameManager` saving to disk itself after every move.
+
+## D13: Errors come back as a String message
+**Decided:** Methods that can fail (`startNewGame`, `playMove`, `makeMove`) return a `String`: `""` means OK, anything else is the message for the UI to show. Names are trimmed, must not be blank, must not contain `|`, and must be different ignoring upper/lower case (in Vs Computer mode the name can't be "Computer").
+**Why:** Exceptions aren't covered in CSC110 yet, and keeping the message text in the model means it can be tested. Names are compared ignoring case because the history filter ignores case (D9).
+**Other options:** Returning `boolean` and letting the UI write the messages.

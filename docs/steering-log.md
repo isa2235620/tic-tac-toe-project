@@ -36,3 +36,17 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** A game is added to the history only when it ends, so unfinished games
   don't count toward totals and each completed game is recorded exactly once.
 - **Next:** /class-design, then /ui-prototype (both late; due Nov 30).
+
+## 2026-12-04 — Class design
+- **Goal:** Write docs/03-class-design.md (classes, fields, methods, where the rules live, save format).
+- **What I asked for:** A beginner-friendly design that matches the project plan.
+- **How I steered / corrected Claude:** I answered 4 design questions and chose Claude's recommendation
+  each time, because it avoids unnecessary classes, prevents duplicate information, simplifies testing,
+  and keeps error handling easy to understand: one Game class for current and past games, save only
+  mode/names/moves and rebuild the rest, the UI calls save (not GameManager), and errors come back
+  as a String message. I reviewed and approved three extra name rules Claude added (trim names,
+  compare ignoring case, can't be named "Computer").
+- **What I learned:** I explained GameManager in my own words. Claude clarified that Game.makeMove
+  is what checks a move, and that a game is recorded only once because makeMove rejects any
+  move after the game is over ("Game over"), so playMove never reaches the recording step again.
+- **Next:** /ui-prototype (late; due Nov 30).
