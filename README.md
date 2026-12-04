@@ -1,7 +1,7 @@
-# <App Name>
+# Tic-Tac-Toe Project
 <!-- /final-writeup will fill this in. -->
 
-One-line description of the app.
+Java Tic-Tac-Toe game project.
 
 ![Screenshot](docs/images/screenshot.png)
 
