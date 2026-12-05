@@ -64,3 +64,14 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** I learned that testing a prototype before writing the actual code helps make
   sure the features work correctly and allows me to identify potential problems early.
 - **Next:** /build-feature (start with the Game model and its tests).
+
+## 2026-12-04 — F1 + F2: Game model (board, turns, win/draw)
+- **Goal:** Build the Game class: place X/O, alternate turns, detect wins (rows, columns,
+  diagonals) and draws, with 3 JUnit tests.
+- **What I asked for:** Build F1 and F2 together, run the tests to verify they work.
+- **How I steered / corrected Claude:** Claude suggested combining F1 + F2 because both live in
+  Game; I agreed. Claude asked whether to include the move error messages (taken square,
+  1–9, game over) now; I said yes because they were already in the class design.
+- **What I learned:** I learned how the number of moves determines whose turn it is and why
+  invalid moves must be rejected before they are added to the list.
+- **Next:** /build-feature F5 (computer's random move in GameManager).

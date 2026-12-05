@@ -43,8 +43,8 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 
 ## Features by priority
 ### Must (needed for requirements)
-- [ ] F1 Board & turns: place X/O on an empty square, then switch turns
-- [ ] F2 Win (rows, columns, diagonals) & draw detection
+- [x] F1 Board & turns: place X/O on an empty square, then switch turns
+- [x] F2 Win (rows, columns, diagonals) & draw detection
 - [ ] F3 Game window: 3×3 buttons + status line ("Isa's turn (X)", "Isa wins!", "Draw")
 - [ ] F4 New game dialog: choose the mode and enter names
 - [ ] F5 Vs Computer: the computer plays a random empty square

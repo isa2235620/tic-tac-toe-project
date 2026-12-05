@@ -92,7 +92,7 @@ Constants: `TWO_PLAYERS = "2 Players"`, `VS_COMPUTER = "Vs Computer"`, `COMPUTER
 | `String getMovesText()` | `"1,4,2,5,3"` (for saving and review) |
 | `String getStatusText()` | `"Isa's turn (X)"`, `"Isa wins!"`, `"Draw"` |
 | `String getReviewText()` | players, mode, result, numbered move list, final board as 3 text rows (D8) |
-| `private void updateResult()` | after each move: win for the mover? else board full → draw |
+| `private void updateResult(String mark)` | after each move: did `mark` (the mover) win? else board full → draw |
 | `private boolean hasThreeInARow(String mark)` | calls `isLine` for the 8 lines (3 rows, 3 columns, 2 diagonals) |
 | `private boolean isLine(String mark, int a, int b, int c)` | are these three squares all `mark`? |
 | getters | `getMode`, `getXName`, `getOName`, `getResult`, `getMoves` (no setters: a game only changes through `makeMove`) |
