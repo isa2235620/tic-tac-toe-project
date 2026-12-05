@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tic-Tac-Toe (prototype)</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background: #d9dde3; margin: 0; padding: 24px;
+         display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .window { background: #f3f3f3; border: 1px solid #888; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .titlebar { background: #2b4f81; color: #fff; padding: 6px 10px; font-size: 14px;
+              display: flex; justify-content: space-between; }
+  .content { padding: 14px; }
+  .note { font-size: 12px; color: #555; max-width: 300px; }
+  #board { display: grid; grid-template-columns: repeat(3, 80px); gap: 4px; margin: 10px 0; }
+  #board button { width: 80px; height: 80px; font-size: 36px; font-weight: bold; background: #fff;
+                  border: 1px solid #999; cursor: pointer; position: relative; }
+  #board button small { position: absolute; top: 3px; left: 5px; font-size: 10px; color: #aaa; font-weight: normal; }
+  #board button.X { color: #c0392b; } #board button.O { color: #2471a3; }
+  #status { font-size: 16px; font-weight: bold; margin: 6px 0 10px; min-height: 20px; }
+  button { font-size: 13px; padding: 4px 12px; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  .row label { width: 80px; }
+  table { border-collapse: collapse; font-size: 13px; background: #fff; width: 100%; }
+  th, td { border: 1px solid #bbb; padding: 3px 8px; text-align: left; }
+  th { background: #e4e4e4; }
+  tr.sel td { background: #cfe2ff; }
+  tbody tr { cursor: pointer; }
+  #totals { font-weight: bold; margin: 8px 0; }
+  .error { color: #c0392b; font-size: 13px; min-height: 18px; margin-top: 6px; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.3); display: none;
+             align-items: center; justify-content: center; }
+  .overlay .window { min-width: 300px; }
+  pre { font-family: Consolas, monospace; font-size: 13px; margin: 0 0 10px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- GameWindow -->
+<div class="window">
+  <div class="titlebar"><span>Tic-Tac-Toe</span><span>— ☐ ✕</span></div>
+  <div class="content">
+    <div id="status"></div>
+    <div id="board"></div>
+    <div class="row">
+      <button onclick="onNewGame()">New game</button>
+      <button onclick="openHistory()">History</button>
+    </div>
+  </div>
+</div>
+
+<!-- HistoryWindow -->
+<div class="window hidden" id="historyWindow" style="width: 560px">
+  <div class="titlebar"><span>History</span><span style="cursor:pointer" onclick="closeHistory()">✕</span></div>
+  <div class="content">
+    <div class="row">
+      <label>Player:</label><input id="filterPlayer" oninput="refreshHistory()">
+      <label style="width:auto">Mode:</label>
+      <select id="filterMode" onchange="refreshHistory()">
+        <option>All</option><option>2 Players</option><option>Vs Computer</option>
+      </select>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>X</th><th>O</th><th>Mode</th><th>Result</th><th>Moves</th></tr></thead>
+      <tbody id="historyRows"></tbody>
+    </table>
+    <div id="totals"></div>
+    <button onclick="onReview()">Review</button>
+  </div>
+</div>
+
+<!-- Prototype-only controls (not part of the real app) -->
+<div class="note">
+  <b>Prototype only (not in the real app):</b><br>
+  <button onclick="reopenApp()" style="margin:6px 0">Close &amp; reopen app</button><br>
+  Pretends to quit and restart, so you can check that the auto-save resumes your game.<br><br>
+  Small grey numbers on the squares are the square numbers 1–9 (D7). They won't be in the Swing app.<br><br>
+  <b>Fake save files</b> (what would be in <code>data/</code>):
+  <pre id="files"></pre>
+</div>
+
+<!-- NewGameDialog -->
+<div class="overlay" id="newGameOverlay">
+  <div class="window">
+    <div class="titlebar"><span>New game</span></div>
+    <div class="content">
+      <div class="row"><label>Mode:</label>
+        <label style="width:auto"><input type="radio" name="mode" value="2 Players" checked onchange="onModeChanged()"> 2 Players</label>
+        <label style="width:auto"><input type="radio" name="mode" value="Vs Computer" onchange="onModeChanged()"> Vs Computer</label>
+      </div>
+      <div class="row"><label>X name:</label><input id="xName"></div>
+      <div class="row"><label>O name:</label><input id="oName"></div>
+      <div class="error" id="newGameError"></div>
+      <div class="row" style="justify-content:flex-end">
+        <button onclick="onStart()">Start</button><button onclick="hide('newGameOverlay')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Message box (like JOptionPane) -->
+<div class="overlay" id="msgOverlay">
+  <div class="window">
+    <div class="titlebar"><span id="msgTitle"></span></div>
+    <div class="content">
+      <pre id="msgText"></pre>
+      <div class="row" style="justify-content:flex-end" id="msgButtons"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- "Model" (mirrors Game / GameManager from the class design) ----------
+const TWO_PLAYERS = "2 Players", VS_COMPUTER = "Vs Computer", COMPUTER_NAME = "Computer";
+const LINES = [[1,2,3],[4,5,6],[7,8,9],[1,4,7],[2,5,8],[3,6,9],[1,5,9],[3,5,7]];
+
+function newGame(mode, xName, oName) {
+  return { mode: mode, xName: xName, oName: oName, board: ["","","","","","","","",""], moves: [], result: "In progress" };
+}
+function currentMark(g) { return g.moves.length % 2 === 0 ? "X" : "O"; }
+function isOver(g) { return g.result !== "In progress"; }
+function makeMove(g, square) {
+  if (isOver(g)) return "Game over: click New game to play again.";
+  if (square < 1 || square > 9) return "Pick a square from 1 to 9.";
+  if (g.board[square - 1] !== "") return "That square is already taken.";
+  const mark = currentMark(g);
+  g.board[square - 1] = mark;
+  g.moves.push(square);
+  for (const line of LINES) {
+    if (line.every(s => g.board[s - 1] === mark)) { g.result = mark + " wins"; return ""; }
+  }
+  if (g.moves.length === 9) g.result = "Draw";
+  return "";
+}
+function winnerName(g) {
+  if (g.result === "X wins") return g.xName;
+  if (g.result === "O wins") return g.oName;
+  return "";
+}
+function statusText(g) {
+  if (g.result === "Draw") return "Draw";
+  if (isOver(g)) return winnerName(g) + " wins!";
+  const mark = currentMark(g);
+  return (mark === "X" ? g.xName : g.oName) + "'s turn (" + mark + ")";
+}
+function resultText(g) { return g.result === "Draw" ? "Draw" : winnerName(g) + " wins"; }
+function hasPlayer(g, name) {
+  return g.xName.toLowerCase() === name.toLowerCase() || g.oName.toLowerCase() === name.toLowerCase();
+}
+
+// Fake "files": the same line format as the real app, mode|xName|oName|moves
+let historyFile = [
+  "2 Players|Isa|Sam|1,4,2,5,3",
+  "Vs Computer|Isa|Computer|5,1,9,3,7,2",
+  "2 Players|Sam|Lee|1,2,3,5,4,6,8,7,9",
+  "Vs Computer|Lee|Computer|1,5,2,9,3",
+  "2 Players|Lee|Isa|5,1,9,4,3,7",
+  "Vs Computer|Sam|Computer|5,2,1,3,9"
+];
+let currentGameFile = "";
+
+function toLine(g) { return g.mode + "|" + g.xName + "|" + g.oName + "|" + g.moves.join(","); }
+function fromLine(line) {   // rebuild the game by replaying the moves (D11)
+  const parts = line.split("|");
+  const g = newGame(parts[0], parts[1], parts[2]);
+  if (parts[3] !== "") parts[3].split(",").forEach(s => makeMove(g, Number(s)));
+  return g;
+}
+
+let history = historyFile.map(fromLine);
+let current = null;
+let selectedRow = -1;
+let shownGames = [];
+
+function checkNames(mode, xName, oName) {
+  if (xName === "" || (mode === TWO_PLAYERS && oName === "")) return "Please enter a name for each player.";
+  if (xName.includes("|") || oName.includes("|")) return "Names can't contain the | character.";
+  if (xName.toLowerCase() === oName.toLowerCase()) return "The two players need different names.";
+  return "";
+}
+function startNewGame(mode, xName, oName) {
+  xName = xName.trim(); oName = oName.trim();
+  if (mode === VS_COMPUTER) oName = COMPUTER_NAME;
+  const error = checkNames(mode, xName, oName);
+  if (error !== "") return error;
+  current = newGame(mode, xName, oName);   // unfinished game is dropped, not recorded (D6)
+  return "";
+}
+function playMove(square) {
+  const error = makeMove(current, square);
+  if (error !== "") return error;
+  if (current.mode === VS_COMPUTER && !isOver(current)) {
+    const empty = [];
+    for (let s = 1; s <= 9; s++) if (current.board[s - 1] === "") empty.push(s);
+    makeMove(current, empty[Math.floor(Math.random() * empty.length)]);
+  }
+  if (isOver(current)) history.push(current);   // added exactly once, when it ends
+  return "";
+}
+
+// ---------- "UI" (mirrors GameWindow / NewGameDialog / HistoryWindow) ----------
+function show(id) { document.getElementById(id).style.display = "flex"; }
+function hide(id) { document.getElementById(id).style.display = "none"; }
+
+function messageBox(title, text, buttons) {   // buttons: [[label, function], ...]
+  document.getElementById("msgTitle").textContent = title;
+  document.getElementById("msgText").textContent = text;
+  const box = document.getElementById("msgButtons");
+  box.innerHTML = "";
+  for (const [label, action] of buttons) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = () => { hide("msgOverlay"); if (action) action(); };
+    box.appendChild(b);
+  }
+  show("msgOverlay");
+}
+
+function refresh() {
+  const boardDiv = document.getElementById("board");
+  boardDiv.innerHTML = "";
+  for (let s = 1; s <= 9; s++) {
+    const b = document.createElement("button");
+    const mark = current ? current.board[s - 1] : "";
+    b.className = mark;
+    b.innerHTML = "<small>" + s + "</small>" + mark;
+    b.onclick = () => onSquareClicked(s);
+    boardDiv.appendChild(b);
+  }
+  document.getElementById("status").textContent = current ? statusText(current) : "Click New game to start.";
+  document.getElementById("files").textContent =
+    "current-game.txt:\n" + (currentGameFile || "(empty)") + "\n\nhistory.txt:\n" + history.map(toLine).join("\n");
+  refreshHistory();
+}
+
+function onSquareClicked(square) {
+  if (current === null) { onNewGame(); return; }
+  const error = playMove(square);
+  if (error !== "") { messageBox("Tic-Tac-Toe", error, [["OK"]]); return; }
+  currentGameFile = isOver(current) ? "" : toLine(current);   // auto-save, cleared when it ends
+  refresh();
+}
+
+function onNewGame() {
+  if (current !== null && !isOver(current)) {
+    messageBox("New game", "Discard this game?", [["Yes", openNewGameDialog], ["No"]]);
+  } else {
+    openNewGameDialog();
+  }
+}
+function openNewGameDialog() {
+  document.getElementById("newGameError").textContent = "";
+  show("newGameOverlay");
+  document.getElementById("xName").focus();
+}
+function onModeChanged() {
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  const oBox = document.getElementById("oName");
+  oBox.disabled = (mode === VS_COMPUTER);
+  oBox.value = (mode === VS_COMPUTER) ? COMPUTER_NAME : "";
+}
+function onStart() {
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  const error = startNewGame(mode, document.getElementById("xName").value, document.getElementById("oName").value);
+  if (error !== "") { document.getElementById("newGameError").textContent = error; return; }
+  hide("newGameOverlay");
+  currentGameFile = toLine(current);
+  refresh();
+}
+
+function openHistory() { document.getElementById("historyWindow").classList.remove("hidden"); refreshHistory(); }
+function closeHistory() { document.getElementById("historyWindow").classList.add("hidden"); }
+
+function refreshHistory() {
+  const player = document.getElementById("filterPlayer").value.trim();
+  const mode = document.getElementById("filterMode").value;
+  shownGames = history.filter(g => (player === "" || hasPlayer(g, player)) && (mode === "All" || g.mode === mode));
+  selectedRow = -1;
+  const body = document.getElementById("historyRows");
+  body.innerHTML = "";
+  shownGames.forEach((g, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + g.xName + "</td><td>" + g.oName + "</td><td>" + g.mode +
+                   "</td><td>" + resultText(g) + "</td><td>" + g.moves.join(",") + "</td>";
+    tr.onclick = () => { selectedRow = i; [...body.children].forEach(r => r.className = ""); tr.className = "sel"; };
+    body.appendChild(tr);
+  });
+  document.getElementById("totals").textContent = totalsText(shownGames, player);
+}
+
+function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+function totalsText(games, player) {
+  let a = 0, b = 0, draws = 0;
+  for (const g of games) {
+    if (g.result === "Draw") draws++;
+    else if (player === "" ? g.result === "X wins" : winnerName(g).toLowerCase() === player.toLowerCase()) a++;
+    else b++;
+  }
+  if (player === "") return "X wins: " + a + ", O wins: " + b + ", Draws: " + draws;
+  return player + ": " + plural(a, "win", "wins") + ", " + plural(draws, "draw", "draws") + ", " + plural(b, "loss", "losses");
+}
+
+function onReview() {
+  if (selectedRow === -1) { messageBox("Review", "Select a game in the list first.", [["OK"]]); return; }
+  messageBox("Review", reviewText(shownGames[selectedRow]), [["OK"]]);
+}
+function reviewText(g) {
+  let text = g.xName + " (X) vs " + g.oName + " (O)\nMode: " + g.mode + "\nResult: " + resultText(g) + "\n\nMoves:\n";
+  g.moves.forEach((s, i) => { text += (i + 1) + ". " + (i % 2 === 0 ? "X" : "O") + " -> square " + s + "\n"; });
+  text += "\nFinal board:\n";
+  for (let r = 0; r < 3; r++) {
+    text += [0, 1, 2].map(c => g.board[r * 3 + c] || ".").join(" | ") + "\n";
+  }
+  return text;
+}
+
+function reopenApp() {   // pretend Main runs again: load the saved current game, or open the dialog
+  hide("newGameOverlay"); hide("msgOverlay"); closeHistory();
+  current = currentGameFile === "" ? null : fromLine(currentGameFile);
+  refresh();
+  if (current === null) openNewGameDialog();
+  else messageBox("Tic-Tac-Toe", "(Prototype) App reopened: your saved game was resumed.", [["OK"]]);
+}
+
+refresh();
+openNewGameDialog();   // first screen: no saved game, so the New game dialog opens
+</script>
+</body>
+</html>

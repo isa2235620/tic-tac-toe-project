@@ -72,3 +72,8 @@ Newest at the bottom. Template:
 **Decided:** Methods that can fail (`startNewGame`, `playMove`, `makeMove`) return a `String`: `""` means OK, anything else is the message for the UI to show. Names are trimmed, must not be blank, must not contain `|`, and must be different ignoring upper/lower case (in Vs Computer mode the name can't be "Computer").
 **Why:** Exceptions aren't covered in CSC110 yet, and keeping the message text in the model means it can be tested. Names are compared ignoring case because the history filter ignores case (D9).
 **Other options:** Returning `boolean` and letting the UI write the messages.
+
+## D14: Where errors appear, and the exact name messages
+**Decided:** New game errors show in red inside the New game dialog, and the dialog stays open. All other messages (taken square, game over, "Discard this game?", Review with nothing selected) show in a pop-up (`JOptionPane`). Name messages: "Please enter a name for each player.", "Names can't contain the | character.", "The two players need different names." Review with no game selected says "Select a game in the list first."
+**Why:** Chosen during the UI prototype. Keeping the dialog open lets the player fix the name without retyping everything, and a pop-up makes a bad move hard to miss.
+**Other options:** Red text under the status line for move errors.

@@ -116,7 +116,7 @@ Constant: `ALL_MODES = "All"` (for the filter).
 | `String startNewGame(String mode, String xName, String oName)` | trims names, checks them (D4, D13); if OK replaces `currentGame` (the unfinished one is dropped, not recorded: D6). In Vs Computer, `oName` is ignored and set to `"Computer"` |
 | `String playMove(int square)` | human move via `makeMove`; if OK and Vs Computer and not over → computer move; if the game just ended → add to `history`. Returns the error or `""` |
 | `private int chooseComputerSquare()` | random square from `currentGame.getEmptySquares()` (D1) |
-| `private String checkNames(String mode, String xName, String oName)` | `""` or the message: blank, contains `\|`, or same name (ignoring case) |
+| `private String checkNames(String mode, String xName, String oName)` | `""` or the message (D14): `"Please enter a name for each player."`, `"Names can't contain the \| character."`, or `"The two players need different names."` (ignoring case) |
 | `ArrayList<Game> filterHistory(String player, String mode)` | games matching player (blank = any) and mode (`ALL_MODES` = any) |
 | `String getTotalsText(ArrayList<Game> games, String player)` | with player: `"Isa: 3 wins, 1 draw, 2 losses"`; blank: `"X wins: 3, O wins: 2, Draws: 1"` (D5) |
 | `Game getCurrentGame()`, `ArrayList<Game> getHistory()` | getters |

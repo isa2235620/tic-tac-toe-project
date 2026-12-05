@@ -50,3 +50,17 @@ You'll use these in your write-up and slides. Template:
   is what checks a move, and that a game is recorded only once because makeMove rejects any
   move after the game is over ("Game over"), so playMove never reaches the recording step again.
 - **Next:** /ui-prototype (late; due Nov 30).
+
+## 2026-12-04 — UI prototype
+- **Goal:** Build a clickable HTML prototype, test it against the manual checklist, and fill in
+  docs/04-ui-prototype.md.
+- **What I asked for:** A prototype of all the screens so I could check the app before writing Swing code.
+- **How I steered / corrected Claude:** I accepted Claude's 3 suggestions (red errors inside the
+  New game dialog and pop-ups for move errors, the exact wording of the name errors, and the New game
+  dialog opening on startup) because they make the game easy to navigate and help players understand
+  and fix their mistakes. After my first round of testing, I asked Claude which checklist tests I
+  still hadn't done. Then I finished them: all passed except #14, which needs the real Java app.
+  I found no missing features or confusing parts, so no fixes were needed.
+- **What I learned:** I learned that testing a prototype before writing the actual code helps make
+  sure the features work correctly and allows me to identify potential problems early.
+- **Next:** /build-feature (start with the Game model and its tests).
