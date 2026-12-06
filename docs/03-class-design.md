@@ -145,7 +145,7 @@ Constant: `ALL_MODES = "All"` (for the filter).
 
 ### `GameWindow` — UI (BEYOND CSC110: Swing, extends `JFrame`)
 **Responsibility:** The main window: 3×3 square buttons, status line, **New game** and **History** buttons.
-Key methods: `GameWindow(GameManager manager, GameFileStore store)`, `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, opens `NewGameDialog`), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`).
+Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 as `GameWindow(GameManager manager)`; the `store` parameter is added with saving in F12. New game / History buttons stay disabled until F4 / F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, opens `NewGameDialog`), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`).
 
 ### `NewGameDialog` — UI (BEYOND CSC110: Swing)
 **Responsibility:** Lets the player pick the mode and type names; calls `manager.startNewGame` and shows its message until it returns `""` or the player cancels.

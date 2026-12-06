@@ -1,21 +1,18 @@
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
+import java.util.ArrayList;
 import javax.swing.SwingUtilities;
 
-// Entry point for the app. Right now it just opens a window to prove your setup works.
-// Claude will replace this with your real app during your first /build-feature.
+// Entry point: builds the GameManager and opens the game window.
+// For now (until the New game dialog, F4) it starts a 2 Players game for "Player 1" and "Player 2".
+// Loading saved games from data/ comes later (F12, F13).
 public class Main {
     public static void main(String[] args) {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        manager.startNewGame(Game.TWO_PLAYERS, "Player 1", "Player 2");
+
         // BEYOND CSC110: Swing windows must be created on the "event thread"; invokeLater does that.
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("CSC110 Final Project");
-            JLabel label = new JLabel("Setup works! Java + Swing are ready.", SwingConstants.CENTER);
-            frame.add(label);
-            frame.setSize(420, 160);
-            frame.setLocationRelativeTo(null);
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setVisible(true);
+            GameWindow window = new GameWindow(manager);
+            window.setVisible(true);
         });
     }
 }

@@ -89,3 +89,15 @@ You'll use these in your write-up and slides. Template:
   learned how to test random behavior by checking that the computer follows the game rules instead
   of expecting it to choose a specific square.
 - **Next:** /build-feature F3 (game window), then wire in F5 and run manual test 7.
+
+## 2026-12-05 — F3: Game window
+- **Goal:** Build the Swing game window: 3×3 square buttons, status line, and New game / History
+  buttons, matching the UI prototype.
+- **What I asked for:** Build F3 so it follows the prototype, and run the tests to verify it works.
+- **How I steered / corrected Claude:** I agreed to Claude's plan to start a temporary
+  "Player 1" / "Player 2" game until the New game dialog (F4) exists, and to grey out the New game
+  and History buttons until F4 and F8. I asked that the window follow our UI prototype. I
+  ran the app myself and confirmed manual tests 1, 2, 4 and 5 passed before letting Claude tick F3.
+- **What I learned:** Array indexes start at 0 but the game's squares are numbered 1–9, so each
+  button uses square = i + 1; using i would break the top-left square and shift every move by one.
+- **Next:** /build-feature F4 (New game dialog), then wire in Vs Computer (F5, manual test 7).
