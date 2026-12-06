@@ -47,7 +47,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F2 Win (rows, columns, diagonals) & draw detection
 - [ ] F3 Game window: 3×3 buttons + status line ("Isa's turn (X)", "Isa wins!", "Draw")
 - [ ] F4 New game dialog: choose the mode and enter names
-- [ ] F5 Vs Computer: the computer plays a random empty square
+- [ ] F5 Vs Computer: the computer plays a random empty square *(model + tests done Dec 5; tick after it's wired into the game window with F3/F4 and manual test 7 passes)*
 - [ ] F6 New game button that keeps the history
 - [ ] F7 History: each completed game is recorded with names, mode, result, and moves
 - [ ] F8 History window filter by player name and mode

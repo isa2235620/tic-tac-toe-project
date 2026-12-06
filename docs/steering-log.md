@@ -75,3 +75,17 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** I learned how the number of moves determines whose turn it is and why
   invalid moves must be rejected before they are added to the list.
 - **Next:** /build-feature F5 (computer's random move in GameManager).
+
+## 2026-12-05 — F5: Vs Computer (model part)
+- **Goal:** Make the computer (O) play a random empty square right after the human in Vs Computer
+  mode, with tests. The UI wiring waits for the game window (F3/F4).
+- **What I asked for:** Build F5 and run the tests to verify everything works.
+- **How I steered / corrected Claude:** I approved Claude's plan: build only the model part now,
+  since there's no game window yet, and leave name checks (F11) and history (F7) for their own
+  features. I confirmed the two rules I wanted: the computer picks a random empty square, and it
+  does not move after an invalid move or after the game is over.
+- **What I learned:** I learned how the computer randomly selects an empty space and why it is
+  important to check whether the game is over before allowing the computer to make a move. I also
+  learned how to test random behavior by checking that the computer follows the game rules instead
+  of expecting it to choose a specific square.
+- **Next:** /build-feature F3 (game window), then wire in F5 and run manual test 7.

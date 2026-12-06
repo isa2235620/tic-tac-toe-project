@@ -84,6 +84,17 @@ public class Game {
         return board[square - 1];
     }
 
+    // The square numbers (1-9) that are still free. The computer picks from these.
+    public ArrayList<Integer> getEmptySquares() {
+        ArrayList<Integer> empty = new ArrayList<Integer>();
+        for (int square = 1; square <= 9; square++) {
+            if (board[square - 1].equals("")) {
+                empty.add(square);
+            }
+        }
+        return empty;
+    }
+
     // The moves as text, for example "1,4,2,5,3".
     public String getMovesText() {
         String text = "";
