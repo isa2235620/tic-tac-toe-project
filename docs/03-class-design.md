@@ -27,6 +27,7 @@ classDiagram
         +hasPlayer(String name) boolean
         +getEmptySquares() ArrayList~Integer~
         +getStatusText() String
+        +getResultText() String
         +getReviewText() String
     }
     class GameManager {
@@ -91,6 +92,7 @@ Constants: `TWO_PLAYERS = "2 Players"`, `VS_COMPUTER = "Vs Computer"`, `COMPUTER
 | `String getMarkAt(int square)` | for drawing the buttons |
 | `String getMovesText()` | `"1,4,2,5,3"` (for saving and review) |
 | `String getStatusText()` | `"Isa's turn (X)"`, `"Isa wins!"`, `"Draw"` |
+| `String getResultText()` | `"Isa wins"` or `"Draw"` (history table and review) |
 | `String getReviewText()` | players, mode, result, numbered move list, final board as 3 text rows (D8) |
 | `private void updateResult(String mark)` | after each move: did `mark` (the mover) win? else board full → draw |
 | `private boolean hasThreeInARow(String mark)` | calls `isLine` for the 8 lines (3 rows, 3 columns, 2 diagonals) |

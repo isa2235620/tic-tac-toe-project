@@ -51,4 +51,25 @@ public class GameTest {
         assertEquals(Game.DRAW, draw.getResult());
         assertEquals("Draw", draw.getStatusText());
     }
+
+    @Test
+    void reviewTextListsPlayersMovesAndFinalBoard() {
+        Game game = play(new int[] {1, 4, 2, 5, 3});
+        String expected = "Isa (X) vs Sam (O)\n"
+                + "Mode: 2 Players\n"
+                + "Result: Isa wins\n"
+                + "\n"
+                + "Moves:\n"
+                + "1. X -> square 1\n"
+                + "2. O -> square 4\n"
+                + "3. X -> square 2\n"
+                + "4. O -> square 5\n"
+                + "5. X -> square 3\n"
+                + "\n"
+                + "Final board:\n"
+                + "X | X | X\n"
+                + "O | O | .\n"
+                + ". | . | .";
+        assertEquals(expected, game.getReviewText());
+    }
 }

@@ -144,3 +144,15 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** In filterHistory, a blank player box makes playerOk true so every game
   matches; without that check no games would show, because names can never be blank (checkNames).
 - **Next:** /build-feature F9 (Review a past game) or F10 (W/D/L totals).
+
+## 2026-12-07 — F9: Review a past game
+- **Goal:** Select a game in History and click Review to see the players, mode, result,
+  numbered move list and final board as text (D8).
+- **What I asked for:** Build F9. I approved Claude's plan, including moving resultText into
+  Game as getResultText() so the "Isa wins"/"Draw" rule lives in one place, with "go".
+- **How I steered / corrected Claude:** I approved the plan as proposed; no corrections this time.
+  I manually tested Review (no selection, selected game, and with a filter on) and confirmed it works.
+- **What I learned:** HistoryWindow keeps shownGames in the same order as the table rows, so
+  shownGames.get(selectedRow) is the game the user picked even when a filter is on. The full
+  history list could show the wrong game.
+- **Next:** /build-feature F10 (W/D/L totals for the filtered list).

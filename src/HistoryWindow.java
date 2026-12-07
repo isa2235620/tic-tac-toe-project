@@ -3,10 +3,12 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -25,6 +27,8 @@ public class HistoryWindow extends JDialog {
     private JTextField playerBox;
     private JComboBox<String> modeBox;
     private DefaultTableModel tableRows;
+    private JTable table;
+    private ArrayList<Game> shownGames; // the games in the table, in the same order as its rows
 
     // Modal: the game window waits until History is closed, so the list can't go out of date.
     public HistoryWindow(JFrame owner, GameManager manager) {
@@ -35,6 +39,7 @@ public class HistoryWindow extends JDialog {
         content.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         content.add(makeFilterRow(), BorderLayout.NORTH);
         content.add(makeTable(), BorderLayout.CENTER);
+        content.add(makeButtonRow(), BorderLayout.SOUTH);
         add(content);
 
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
@@ -62,7 +67,7 @@ public class HistoryWindow extends JDialog {
     // BEYOND CSC110: a JTable shows rows and columns; DefaultTableModel holds the text in its cells.
     private JScrollPane makeTable() {
         tableRows = new DefaultTableModel(COLUMNS, 0);
-        JTable table = new JTable(tableRows);
+        table = new JTable(tableRows);
         table.setDefaultEditor(Object.class, null); // cells are read-only
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         JScrollPane scroller = new JScrollPane(table);
@@ -73,21 +78,35 @@ public class HistoryWindow extends JDialog {
     // Asks the manager for the matching games and puts one row per game in the table.
     private void refresh() {
         String mode = (String) modeBox.getSelectedItem();
-        ArrayList<Game> games = manager.filterHistory(playerBox.getText(), mode);
+        shownGames = manager.filterHistory(playerBox.getText(), mode);
         tableRows.setRowCount(0);
-        for (int i = 0; i < games.size(); i++) {
-            Game game = games.get(i);
+        for (int i = 0; i < shownGames.size(); i++) {
+            Game game = shownGames.get(i);
             String[] row = {"" + (i + 1), game.getXName(), game.getOName(), game.getMode(),
-                    resultText(game), game.getMovesText()};
+                    game.getResultText(), game.getMovesText()};
             tableRows.addRow(row);
         }
     }
 
-    // "Isa wins" or "Draw", like the prototype.
-    private String resultText(Game game) {
-        if (game.getResult().equals(Game.DRAW)) {
-            return Game.DRAW;
+    // The Review button, under the table.
+    private JPanel makeButtonRow() {
+        JPanel row = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        JButton reviewButton = new JButton("Review");
+        // BEYOND CSC110: the lambda "e -> showReview()" runs when the button is clicked.
+        reviewButton.addActionListener(e -> showReview());
+        row.add(reviewButton);
+        return row;
+    }
+
+    // Shows the selected game's summary (D8). Row numbers match positions in shownGames.
+    private void showReview() {
+        int selectedRow = table.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Select a game in the list first.", "Review",
+                    JOptionPane.INFORMATION_MESSAGE);
+            return;
         }
-        return game.getWinnerName() + " wins";
+        Game game = shownGames.get(selectedRow);
+        JOptionPane.showMessageDialog(this, game.getReviewText(), "Review", JOptionPane.PLAIN_MESSAGE);
     }
 }

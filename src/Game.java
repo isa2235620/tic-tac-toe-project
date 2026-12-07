@@ -118,6 +118,49 @@ public class Game {
         return getCurrentPlayerName() + "'s turn (" + getCurrentMark() + ")";
     }
 
+    // The result for the history list and review: "Isa wins" or "Draw".
+    public String getResultText() {
+        if (result.equals(DRAW)) {
+            return DRAW;
+        }
+        return getWinnerName() + " wins";
+    }
+
+    // The summary shown by the Review button: players, mode, result, numbered moves, final board (D8).
+    public String getReviewText() {
+        String text = xName + " (X) vs " + oName + " (O)\n";
+        text = text + "Mode: " + mode + "\n";
+        text = text + "Result: " + getResultText() + "\n\n";
+        text = text + "Moves:\n";
+        for (int i = 0; i < moves.size(); i++) {
+            String mark = "X";
+            if (i % 2 == 1) {
+                mark = "O";
+            }
+            text = text + (i + 1) + ". " + mark + " -> square " + moves.get(i) + "\n";
+        }
+        text = text + "\nFinal board:\n" + getBoardText();
+        return text;
+    }
+
+    // The board as 3 rows like "X | O | .", with "." for an empty square.
+    private String getBoardText() {
+        String text = "";
+        for (int square = 1; square <= 9; square++) {
+            String mark = getMarkAt(square);
+            if (mark.equals("")) {
+                mark = ".";
+            }
+            text = text + mark;
+            if (square % 3 != 0) {
+                text = text + " | ";
+            } else if (square != 9) {
+                text = text + "\n";
+            }
+        }
+        return text;
+    }
+
     // Called after each move: did the mover just win? Otherwise, is the board full?
     private void updateResult(String mark) {
         if (hasThreeInARow(mark)) {
