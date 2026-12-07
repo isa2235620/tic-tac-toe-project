@@ -11,3 +11,6 @@ Thumbs.db
 # Claude Code personal files (never commit)
 .claude/settings.local.json
 .claude/.session-*
+
+# Your own unfinished game (personal state, not sample data)
+data/current-game.txt

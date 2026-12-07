@@ -182,3 +182,17 @@ You'll use these in your write-up and slides. Template:
   game-over message, clicking after a win recorded the same game in the history twice, so that check
   protects the history and isn't only a friendly message.
 - **Next:** /build-feature F12 (auto-save and resume the current game).
+
+## 2026-12-07 — F12: Auto-save and resume the current game
+- **Goal:** Save the unfinished game to data/current-game.txt and bring it back when the app reopens (D6).
+- **What I asked for:** Build F12. Claude proposed GameFileStore (current game only; history waits for F13),
+  wiring in GameWindow/Main, 3 tests, and ignoring data/current-game.txt in Git. Claude asked whether to
+  save right after starting a new game; I said yes, and to save after every successful move.
+- **How I steered / corrected Claude:** I chose save-on-new-game and save-after-successful-moves, and
+  required that the board, player names, mode and whose turn it is all come back on reopen. I manually
+  tested resuming a game in progress, resuming a new game with no moves, and a finished game not resuming;
+  all three worked.
+- **What I learned:** Saving only the moves and replaying them through makeMove rebuilds the board and
+  whose turn it is, so they always match the moves (D11). Replaying also reuses the tested rules and
+  rejects a broken file.
+- **Next:** /build-feature F13 (save/load history).

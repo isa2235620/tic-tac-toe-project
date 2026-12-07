@@ -12,7 +12,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 // The main window: a status line, the 3x3 board of square buttons, and the New game / History buttons.
-// It only shows what GameManager and Game say, and passes square clicks to GameManager.playMove.
+// It only shows what GameManager and Game say, passes square clicks to GameManager.playMove,
+// and asks GameFileStore to save the unfinished game after every change.
 // BEYOND CSC110: "extends JFrame" is inheritance: GameWindow is a kind of Swing window.
 public class GameWindow extends JFrame {
     private static final Color X_COLOR = new Color(192, 57, 43);    // red, like the prototype
@@ -20,12 +21,14 @@ public class GameWindow extends JFrame {
     private static final Color NUMBER_COLOR = new Color(170, 170, 170);
 
     private GameManager manager;
+    private GameFileStore store;
     private JLabel statusLabel;
     private JButton[] squareButtons;
 
-    public GameWindow(GameManager manager) {
+    public GameWindow(GameManager manager, GameFileStore store) {
         super("Tic-Tac-Toe");
         this.manager = manager;
+        this.store = store;
         squareButtons = new JButton[9];
 
         JPanel content = new JPanel(new BorderLayout(0, 10));
@@ -75,14 +78,26 @@ public class GameWindow extends JFrame {
         return row;
     }
 
-    // Asks the manager to play the square. If the move was not allowed, shows why.
+    // Asks the manager to play the square. If it worked, saves; if not, shows why.
     private void onSquareClicked(int square) {
         String message = manager.playMove(square);
-        if (!message.equals("")) {
+        if (message.equals("")) {
+            saveCurrentGame();
+        } else {
             // BEYOND CSC110: JOptionPane pops up a small message box with an OK button.
             JOptionPane.showMessageDialog(this, message, "Tic-Tac-Toe", JOptionPane.INFORMATION_MESSAGE);
         }
         refresh();
+    }
+
+    // Saves the game if it is still going; once it is over, clears the save so it won't resume (D6).
+    private void saveCurrentGame() {
+        Game game = manager.getCurrentGame();
+        if (game.isOver()) {
+            store.clearCurrentGame();
+        } else {
+            store.saveCurrentGame(game);
+        }
     }
 
     // If a game is still going, asks before throwing it away (it will not be in the history).
@@ -104,10 +119,15 @@ public class GameWindow extends JFrame {
         history.setVisible(true);
     }
 
-    // Shows the New game dialog. The dialog is modal, so the next line runs only after it closes.
+    // Shows the New game dialog. The dialog is modal, so the next lines run only after it closes.
+    // If a new game was started (not cancelled), it is saved right away.
     public void openNewGameDialog() {
+        Game gameBefore = manager.getCurrentGame();
         NewGameDialog dialog = new NewGameDialog(this, manager);
         dialog.setVisible(true);
+        if (manager.getCurrentGame() != gameBefore) {
+            saveCurrentGame();
+        }
         refresh();
     }
 
