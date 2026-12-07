@@ -156,3 +156,14 @@ You'll use these in your write-up and slides. Template:
   shownGames.get(selectedRow) is the game the user picked even when a filter is on. The full
   history list could show the wrong game.
 - **Next:** /build-feature F10 (W/D/L totals for the filtered list).
+
+## 2026-12-07 — F10: W/D/L totals for the filtered list
+- **Goal:** Show win/draw/loss totals under the History table for the games currently listed (D5).
+- **What I asked for:** Build F10. Claude asked whether the totals line should show the player
+  name as I typed it or as it was saved; I chose "as typed" to match the prototype, then said "go".
+- **How I steered / corrected Claude:** I decided the as-typed name display. I manually tested
+  the totals and confirmed they update correctly when filtering by player name and by mode.
+- **What I learned:** In getTotalsText, the final else can count every non-draw, non-win game as
+  a loss because the list was already filtered to games the player was in. The method trusts its
+  caller to pass the filtered list.
+- **Next:** /build-feature F11 (clear error messages).

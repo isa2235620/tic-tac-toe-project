@@ -3,7 +3,7 @@ import java.util.Random;
 
 // Owns the current game and the history of completed games, and enforces the app-wide rules.
 // So far: checking names and starting a game, the computer's move in Vs Computer mode,
-// recording each finished game in the history exactly once, and filtering the history.
+// recording each finished game in the history exactly once, filtering the history, and totals.
 public class GameManager {
     public static final String NO_GAME_MESSAGE = "Click New game to start.";
     public static final String ALL_MODES = "All"; // filter choice meaning "any mode"
@@ -90,6 +90,54 @@ public class GameManager {
             }
         }
         return matches;
+    }
+
+    // Totals for the listed games (D5). With a player: "Isa: 3 wins, 1 draw, 2 losses"
+    // (the name is shown as typed). With a blank player: "X wins: 3, O wins: 2, Draws: 1".
+    public String getTotalsText(ArrayList<Game> games, String player) {
+        player = player.trim();
+        if (player.equals("")) {
+            return getMarkTotalsText(games);
+        }
+        int wins = 0;
+        int draws = 0;
+        int losses = 0;
+        for (Game game : games) {
+            if (game.getResult().equals(Game.DRAW)) {
+                draws++;
+            } else if (game.getWinnerName().equalsIgnoreCase(player)) {
+                wins++;
+            } else {
+                losses++;
+            }
+        }
+        return player + ": " + countText(wins, "win", "wins") + ", " + countText(draws, "draw", "draws")
+                + ", " + countText(losses, "loss", "losses");
+    }
+
+    // Counts X wins, O wins and draws in the listed games.
+    private String getMarkTotalsText(ArrayList<Game> games) {
+        int xWins = 0;
+        int oWins = 0;
+        int draws = 0;
+        for (Game game : games) {
+            if (game.getResult().equals(Game.X_WINS)) {
+                xWins++;
+            } else if (game.getResult().equals(Game.O_WINS)) {
+                oWins++;
+            } else {
+                draws++;
+            }
+        }
+        return "X wins: " + xWins + ", O wins: " + oWins + ", Draws: " + draws;
+    }
+
+    // "1 win" or "2 wins": picks the singular word only when the count is exactly 1.
+    private String countText(int count, String singular, String plural) {
+        if (count == 1) {
+            return count + " " + singular;
+        }
+        return count + " " + plural;
     }
 
     public Game getCurrentGame() {

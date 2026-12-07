@@ -1,6 +1,7 @@
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -17,7 +18,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 // Shows the completed games in a table, filtered by a player name and a mode.
-// The list updates as you type or change the mode; the filtering itself is done by GameManager.filterHistory.
+// The list and the W/D/L totals update as you type or change the mode; GameManager does the filtering and counting.
 // BEYOND CSC110: "extends JDialog" is inheritance: HistoryWindow is a kind of Swing pop-up window.
 public class HistoryWindow extends JDialog {
     private static final String[] COLUMNS = {"#", "X", "O", "Mode", "Result", "Moves"};
@@ -28,6 +29,7 @@ public class HistoryWindow extends JDialog {
     private JComboBox<String> modeBox;
     private DefaultTableModel tableRows;
     private JTable table;
+    private JLabel totalsLabel; // W/D/L totals for the games in the table
     private ArrayList<Game> shownGames; // the games in the table, in the same order as its rows
 
     // Modal: the game window waits until History is closed, so the list can't go out of date.
@@ -39,7 +41,7 @@ public class HistoryWindow extends JDialog {
         content.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         content.add(makeFilterRow(), BorderLayout.NORTH);
         content.add(makeTable(), BorderLayout.CENTER);
-        content.add(makeButtonRow(), BorderLayout.SOUTH);
+        content.add(makeBottomRow(), BorderLayout.SOUTH);
         add(content);
 
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
@@ -86,15 +88,19 @@ public class HistoryWindow extends JDialog {
                     game.getResultText(), game.getMovesText()};
             tableRows.addRow(row);
         }
+        totalsLabel.setText(manager.getTotalsText(shownGames, playerBox.getText()));
     }
 
-    // The Review button, under the table.
-    private JPanel makeButtonRow() {
-        JPanel row = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+    // Under the table: the bold totals line on the left, the Review button on the right.
+    private JPanel makeBottomRow() {
+        JPanel row = new JPanel(new BorderLayout(6, 0));
+        totalsLabel = new JLabel();
+        totalsLabel.setFont(totalsLabel.getFont().deriveFont(Font.BOLD));
         JButton reviewButton = new JButton("Review");
         // BEYOND CSC110: the lambda "e -> showReview()" runs when the button is clicked.
         reviewButton.addActionListener(e -> showReview());
-        row.add(reviewButton);
+        row.add(totalsLabel, BorderLayout.CENTER);
+        row.add(reviewButton, BorderLayout.EAST);
         return row;
     }
 

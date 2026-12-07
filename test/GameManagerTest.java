@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 
 // Tests the app-wide rules in GameManager: checking names for a new game,
-// the computer's move in Vs Computer mode, New game keeping the history, and recording finished games.
+// the computer's move in Vs Computer mode, New game keeping the history, recording finished games,
+// filtering the history, and the win/draw/loss totals.
 public class GameManagerTest {
 
     // Makes a Vs Computer game that already has these moves, then a manager that resumes it.
@@ -171,5 +172,42 @@ public class GameManagerTest {
         assertEquals(1, games.size());
         assertEquals("Lee", games.get(0).getXName());
         assertEquals(3, manager.filterHistory("", GameManager.ALL_MODES).size());
+    }
+
+    // A 2 Players game that has these moves already played.
+    private Game playedGame(String xName, String oName, int[] squares) {
+        Game game = new Game(Game.TWO_PLAYERS, xName, oName);
+        for (int square : squares) {
+            game.makeMove(square);
+        }
+        return game;
+    }
+
+    // History: Isa beats Sam (X wins), Sam beats Isa (O wins), Sam and Isa draw, Lee beats the Computer.
+    private GameManager managerWithMixedResults() {
+        ArrayList<Game> history = new ArrayList<Game>();
+        history.add(finishedGame(Game.TWO_PLAYERS, "Isa", "Sam"));
+        int[] oWinsMiddleRow = {1, 4, 2, 5, 9, 6};
+        history.add(playedGame("Isa", "Sam", oWinsMiddleRow));
+        int[] draw = {1, 2, 3, 5, 4, 6, 8, 7, 9};
+        history.add(playedGame("Sam", "Isa", draw));
+        history.add(finishedGame(Game.VS_COMPUTER, "Lee", Game.COMPUTER_NAME));
+        return new GameManager(history, null);
+    }
+
+    @Test
+    void playerTotalsCountWinsDrawsAndLossesIgnoringCase() {
+        GameManager manager = managerWithMixedResults();
+        ArrayList<Game> isaGames = manager.filterHistory("isa", GameManager.ALL_MODES);
+        assertEquals("isa: 1 win, 1 draw, 1 loss", manager.getTotalsText(isaGames, "isa"));
+        ArrayList<Game> leeGames = manager.filterHistory("Lee", GameManager.ALL_MODES);
+        assertEquals("Lee: 1 win, 0 draws, 0 losses", manager.getTotalsText(leeGames, "Lee"));
+    }
+
+    @Test
+    void blankPlayerTotalsCountXWinsOWinsAndDraws() {
+        GameManager manager = managerWithMixedResults();
+        ArrayList<Game> allGames = manager.filterHistory("", GameManager.ALL_MODES);
+        assertEquals("X wins: 2, O wins: 1, Draws: 1", manager.getTotalsText(allGames, "  "));
     }
 }

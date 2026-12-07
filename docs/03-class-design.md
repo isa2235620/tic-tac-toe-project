@@ -120,7 +120,9 @@ Constants: `ALL_MODES = "All"` (for the filter), `NO_GAME_MESSAGE = "Click New g
 | `private int chooseComputerSquare()` | random square from `currentGame.getEmptySquares()` (D1) |
 | `private String checkNames(String xName, String oName)` | called after trimming and after O is set to `"Computer"` in Vs Computer; `""` or the message (D14): `"Please enter a name for each player."`, `"Names can't contain the \| character."`, or `"The two players need different names."` (ignoring case) |
 | `ArrayList<Game> filterHistory(String player, String mode)` | games matching player (blank = any) and mode (`ALL_MODES` = any) |
-| `String getTotalsText(ArrayList<Game> games, String player)` | with player: `"Isa: 3 wins, 1 draw, 2 losses"`; blank: `"X wins: 3, O wins: 2, Draws: 1"` (D5) |
+| `String getTotalsText(ArrayList<Game> games, String player)` | with player: `"Isa: 3 wins, 1 draw, 2 losses"`; blank: `"X wins: 3, O wins: 2, Draws: 1"` (D5). The player name is shown as typed (trimmed) |
+| `private String getMarkTotalsText(ArrayList<Game> games)` | the blank-player version: counts X wins, O wins, draws |
+| `private String countText(int count, String singular, String plural)` | `"1 win"` / `"2 wins"` |
 | `Game getCurrentGame()`, `ArrayList<Game> getHistory()` | getters |
 
 **CSC110 concepts shown:** manager class owning `ArrayList`s, object references, validation with `if/else`, for-each loops for filter and counting, returning a new `ArrayList`, `Random`.
