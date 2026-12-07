@@ -56,7 +56,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F11 Clear error messages (blank/duplicate names, taken square, game over)
 - [x] F12 Auto-save and resume of the current game
 - [x] F13 Save/load history
-- [ ] F14 Sample `data/history.txt` with about 6 games (both modes, a few players, including a draw)
+- [x] F14 Sample `data/history.txt` with about 6 games (both modes, a few players, including a draw)
 ### Should (makes it good)
 - [x] Clear confirmation before New game throws away an unfinished game ("Discard this game?")
 - [ ] Skip unreadable lines in a save file instead of crashing

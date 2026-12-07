@@ -82,3 +82,8 @@ Newest at the bottom. Template:
 **Decided:** `HistoryWindow` is a modal `JDialog`: the game window waits until it is closed. The list re-filters on every keystroke in the Player box and every change of the Mode drop-down (no Filter button), matching the prototype.
 **Why:** Modal means the list is built fresh each time it opens, so it can never show an out-of-date history. Filtering as you type matches the prototype the student clicked through.
 **Other options:** A separate window that stays open while playing (would need refreshing after each game); a Filter button (simpler to explain, but different from the prototype).
+
+## D16: The shipped sample history is restored by hand before committing
+**Decided:** `data/history.txt` is committed with 6 sample games (F14). Playing adds new games to the same file, so before committing the student runs `git checkout data/history.txt` to put the sample back. A test (`sampleHistoryFileLoadsSixCompletedGamesWithExpectedResults`) reads the real file and fails if it is not the 6-game sample.
+**Why:** Keeps the code simple (one history file, no special "sample" logic) and the instructor always gets the same known data.
+**Other options:** Let extra games pile up in the sample (messy, results unpredictable); a separate sample file copied on first run (more code).

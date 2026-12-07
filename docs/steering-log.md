@@ -211,3 +211,16 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** In `game != null && game.isOver()`, the null check stops a broken line from
   causing a NullPointerException. Because && short-circuits, the order of the two checks matters.
 - **Next:** /build-feature F14 (sample data/history.txt).
+
+## 2026-12-07 — F14: Sample history data
+- **Goal:** Ship a sample data/history.txt so the instructor can open History and see real data right away.
+- **What I asked for:** Build F14. Claude proposed 6 hand-checked games and 1 test that loads the real
+  file. Claude asked how to stop my own games from piling up in the sample; I chose option A (restore it
+  with `git checkout data/history.txt` before committing). I required that all six games are valid, cover
+  both modes, show the correct results in History, that all tests pass, and a reminder to restore the file.
+- **How I steered / corrected Claude:** I chose the restore-by-hand approach (recorded as D16) and set the
+  checks above. I manually tested History: all six games showed correct results, and filtering by Isa
+  showed 3 games with 2 wins, 0 draws, 1 loss.
+- **What I learned:** The result isn't saved. fromLine() replays the saved moves through Game, and the
+  game logic decides the win or draw, so the file can never disagree with the moves.
+- **Next:** All Must features (F1–F14) are done; feature freeze. Next: /final-writeup.

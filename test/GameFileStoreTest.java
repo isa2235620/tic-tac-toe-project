@@ -97,6 +97,22 @@ public class GameFileStoreTest {
         assertEquals("Computer wins", loaded.get(1).getResultText());
     }
 
+    // Reads the real shipped data/history.txt (read only, never saved), so a typo in the sample
+    // file shows up here instead of in front of the instructor.
+    @Test
+    void sampleHistoryFileLoadsSixCompletedGamesWithExpectedResults() {
+        GameFileStore store = new GameFileStore("data");
+        ArrayList<Game> loaded = store.loadHistory();
+        assertEquals(6, loaded.size());
+        String[] expectedResults = {"Isa wins", "Computer wins", "Draw", "Lee wins", "Isa wins", "Draw"};
+        String[] expectedModes = {Game.TWO_PLAYERS, Game.VS_COMPUTER, Game.TWO_PLAYERS,
+                Game.VS_COMPUTER, Game.TWO_PLAYERS, Game.VS_COMPUTER};
+        for (int i = 0; i < loaded.size(); i++) {
+            assertEquals(expectedResults[i], loaded.get(i).getResultText());
+            assertEquals(expectedModes[i], loaded.get(i).getMode());
+        }
+    }
+
     // A game with these moves already played, in order.
     private Game playedGame(String mode, String xName, String oName, int[] squares) {
         Game game = new Game(mode, xName, oName);
