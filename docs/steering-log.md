@@ -112,3 +112,15 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** I learned why the computer's name must be assigned before checking for
   duplicate names.
 - **Next:** /build-feature F6 (New game keeps the history).
+
+## 2026-12-06 — F6: New game keeps the history
+- **Goal:** Make sure starting a new game never changes the history and never records an
+  unfinished game.
+- **What I asked for:** Build F6.
+- **How I steered / corrected Claude:** Claude pointed out that F6's behavior was already built in
+  F4/F5 and offered two choices: add one test now, or fold F6 into F7. I chose to add the test now
+  so the rule is protected before F7 changes playMove. No app code changed.
+- **What I learned:** startNewGame only points currentGame at a new Game, so the unfinished game is
+  simply dropped; only history.add(...) can change the history. F7 must add a game only when that
+  move just ended it (including the computer's move), so it is recorded exactly once.
+- **Next:** /build-feature F7 (record completed games in the history).

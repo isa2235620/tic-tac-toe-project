@@ -48,7 +48,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F3 Game window: 3×3 buttons + status line ("Isa's turn (X)", "Isa wins!", "Draw")
 - [x] F4 New game dialog: choose the mode and enter names
 - [x] F5 Vs Computer: the computer plays a random empty square
-- [ ] F6 New game button that keeps the history
+- [x] F6 New game button that keeps the history
 - [ ] F7 History: each completed game is recorded with names, mode, result, and moves
 - [ ] F8 History window filter by player name and mode
 - [ ] F9 Review button: players, mode, result, numbered move list, final board as text
