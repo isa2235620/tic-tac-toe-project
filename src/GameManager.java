@@ -2,7 +2,8 @@ import java.util.ArrayList;
 import java.util.Random;
 
 // Owns the current game and the history of completed games, and enforces the app-wide rules.
-// So far: checking names and starting a game, and making the computer move in Vs Computer mode.
+// So far: checking names and starting a game, the computer's move in Vs Computer mode,
+// and recording each finished game in the history exactly once.
 public class GameManager {
     public static final String NO_GAME_MESSAGE = "Click New game to start.";
 
@@ -49,17 +50,21 @@ public class GameManager {
     }
 
     // The human plays a square. In Vs Computer, the computer answers right away
-    // unless the move failed or the game just ended. Returns "" or an error message.
+    // unless the move failed or the game just ended. If this click ended the game,
+    // the game is added to the history. Returns "" or an error message.
     public String playMove(int square) {
         if (currentGame == null) {
             return NO_GAME_MESSAGE;
         }
         String message = currentGame.makeMove(square);
         if (!message.equals("")) {
-            return message;
+            return message; // nothing changed, so nothing new to record
         }
         if (currentGame.getMode().equals(Game.VS_COMPUTER) && !currentGame.isOver()) {
             currentGame.makeMove(chooseComputerSquare());
+        }
+        if (currentGame.isOver()) {
+            history.add(currentGame);
         }
         return "";
     }

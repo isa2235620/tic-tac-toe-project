@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 
 // Tests the app-wide rules in GameManager: checking names for a new game,
-// the computer's move in Vs Computer mode, and New game keeping the history.
+// the computer's move in Vs Computer mode, New game keeping the history, and recording finished games.
 public class GameManagerTest {
 
     // Makes a Vs Computer game that already has these moves, then a manager that resumes it.
@@ -97,5 +97,41 @@ public class GameManagerTest {
         Game before = manager.getCurrentGame();
         manager.startNewGame(Game.TWO_PLAYERS, "", "");
         assertSame(before, manager.getCurrentGame());
+    }
+
+    @Test
+    void finishedGameIsAddedToHistoryOnce() {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        manager.startNewGame(Game.TWO_PLAYERS, "Isa", "Sam");
+        int[] squares = {1, 4, 2, 5, 3}; // X wins the top row
+        for (int square : squares) {
+            manager.playMove(square);
+        }
+        assertEquals(1, manager.getHistory().size());
+        assertSame(manager.getCurrentGame(), manager.getHistory().get(0));
+    }
+
+    @Test
+    void clickingAfterGameOverDoesNotRecordItAgain() {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        manager.startNewGame(Game.TWO_PLAYERS, "Isa", "Sam");
+        int[] squares = {1, 4, 2, 5, 3, 9}; // the last click comes after X has won
+        for (int square : squares) {
+            manager.playMove(square);
+        }
+        assertEquals(1, manager.getHistory().size());
+    }
+
+    @Test
+    void vsComputerGameIsRecordedOnceWhoeverEndsIt() {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        manager.startNewGame(Game.VS_COMPUTER, "Isa", "");
+        Game game = manager.getCurrentGame();
+        // The human always plays the first empty square until the game ends (the computer may end it).
+        while (!game.isOver()) {
+            manager.playMove(game.getEmptySquares().get(0));
+        }
+        assertEquals(1, manager.getHistory().size());
+        assertSame(game, manager.getHistory().get(0));
     }
 }

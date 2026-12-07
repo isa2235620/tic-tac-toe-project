@@ -124,3 +124,13 @@ You'll use these in your write-up and slides. Template:
   simply dropped; only history.add(...) can change the history. F7 must add a game only when that
   move just ended it (including the computer's move), so it is recorded exactly once.
 - **Next:** /build-feature F7 (record completed games in the history).
+
+## 2026-12-06 — F7: Record completed games in the history
+- **Goal:** Add each finished game (win or draw, either mode) to the history exactly once.
+- **What I asked for:** Build F7. I approved Claude's plan (one change in GameManager.playMove,
+  3 tests) with "go".
+- **How I steered / corrected Claude:** I approved the plan as proposed; no corrections this time.
+  I ran the app myself and played both modes (2 Players and Vs Computer) to confirm they still work.
+- **What I learned:** A game is recorded only by the move that ends it. Clicks after that are
+  rejected by makeMove, so playMove returns early before history.add, which prevents duplicates.
+- **Next:** /build-feature F8 (History window with player and mode filter).
