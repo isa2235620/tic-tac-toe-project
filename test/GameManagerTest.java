@@ -134,4 +134,42 @@ public class GameManagerTest {
         assertEquals(1, manager.getHistory().size());
         assertSame(game, manager.getHistory().get(0));
     }
+
+    // A manager whose history has 3 finished games:
+    // Isa (X) vs Sam, Sam (X) vs Isa, both 2 Players, and Lee vs Computer.
+    private GameManager managerWithThreeGames() {
+        ArrayList<Game> history = new ArrayList<Game>();
+        history.add(finishedGame(Game.TWO_PLAYERS, "Isa", "Sam"));
+        history.add(finishedGame(Game.TWO_PLAYERS, "Sam", "Isa"));
+        history.add(finishedGame(Game.VS_COMPUTER, "Lee", Game.COMPUTER_NAME));
+        return new GameManager(history, null);
+    }
+
+    // X wins the top row: 1, 4, 2, 5, 3.
+    private Game finishedGame(String mode, String xName, String oName) {
+        Game game = new Game(mode, xName, oName);
+        int[] squares = {1, 4, 2, 5, 3};
+        for (int square : squares) {
+            game.makeMove(square);
+        }
+        return game;
+    }
+
+    @Test
+    void filterByPlayerIgnoresCaseAndMatchesXorO() {
+        GameManager manager = managerWithThreeGames();
+        ArrayList<Game> games = manager.filterHistory("  isa ", GameManager.ALL_MODES);
+        assertEquals(2, games.size());
+        assertEquals("Isa", games.get(0).getXName());
+        assertEquals("Isa", games.get(1).getOName());
+    }
+
+    @Test
+    void filterByModeWithBlankPlayerShowsAllGamesOfThatMode() {
+        GameManager manager = managerWithThreeGames();
+        ArrayList<Game> games = manager.filterHistory("", Game.VS_COMPUTER);
+        assertEquals(1, games.size());
+        assertEquals("Lee", games.get(0).getXName());
+        assertEquals(3, manager.filterHistory("", GameManager.ALL_MODES).size());
+    }
 }

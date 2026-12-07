@@ -77,3 +77,8 @@ Newest at the bottom. Template:
 **Decided:** New game errors show in red inside the New game dialog, and the dialog stays open. All other messages (taken square, game over, "Discard this game?", Review with nothing selected) show in a pop-up (`JOptionPane`). Name messages: "Please enter a name for each player.", "Names can't contain the | character.", "The two players need different names." Review with no game selected says "Select a game in the list first."
 **Why:** Chosen during the UI prototype. Keeping the dialog open lets the player fix the name without retyping everything, and a pop-up makes a bad move hard to miss.
 **Other options:** Red text under the status line for move errors.
+
+## D15: History is a modal window that filters as you type
+**Decided:** `HistoryWindow` is a modal `JDialog`: the game window waits until it is closed. The list re-filters on every keystroke in the Player box and every change of the Mode drop-down (no Filter button), matching the prototype.
+**Why:** Modal means the list is built fresh each time it opens, so it can never show an out-of-date history. Filtering as you type matches the prototype the student clicked through.
+**Other options:** A separate window that stays open while playing (would need refreshing after each game); a Filter button (simpler to explain, but different from the prototype).

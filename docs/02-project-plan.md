@@ -50,7 +50,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F5 Vs Computer: the computer plays a random empty square
 - [x] F6 New game button that keeps the history
 - [x] F7 History: each completed game is recorded with names, mode, result, and moves
-- [ ] F8 History window filter by player name and mode
+- [x] F8 History window filter by player name and mode
 - [ ] F9 Review button: players, mode, result, numbered move list, final board as text
 - [ ] F10 W/D/L totals for the filtered list
 - [ ] F11 Clear error messages (blank/duplicate names, taken square, game over)

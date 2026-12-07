@@ -134,3 +134,13 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** A game is recorded only by the move that ends it. Clicks after that are
   rejected by makeMove, so playMove returns early before history.add, which prevents duplicates.
 - **Next:** /build-feature F8 (History window with player and mode filter).
+
+## 2026-12-06 — F8: History window with player and mode filter
+- **Goal:** Let the player open History and filter completed games by player name and mode.
+- **What I asked for:** Build F8. Claude asked whether the list should update as I type or only
+  when I click a Filter button; I chose "update as you type" so it matches the prototype.
+- **How I steered / corrected Claude:** I made the live-filter vs. Filter-button decision (D15).
+  I manually tested the History window and confirmed both the player and mode filters work.
+- **What I learned:** In filterHistory, a blank player box makes playerOk true so every game
+  matches; without that check no games would show, because names can never be blank (checkNames).
+- **Next:** /build-feature F9 (Review a past game) or F10 (W/D/L totals).

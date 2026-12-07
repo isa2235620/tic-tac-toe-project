@@ -145,13 +145,13 @@ Constants: `ALL_MODES = "All"` (for the filter), `NO_GAME_MESSAGE = "Click New g
 
 ### `GameWindow` — UI (BEYOND CSC110: Swing, extends `JFrame`)
 **Responsibility:** The main window: 3×3 square buttons, status line, **New game** and **History** buttons.
-Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 as `GameWindow(GameManager manager)`; the `store` parameter is added with saving in F12. History button stays disabled until F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, then calls `openNewGameDialog`), `public void openNewGameDialog()` (shows the modal `NewGameDialog`, then refreshes; `Main` calls it at startup when there is no game), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`, or `NO_GAME_MESSAGE` and a blank board when there is no game).
+Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 as `GameWindow(GameManager manager)`; the `store` parameter is added with saving in F12; the History button opens `HistoryWindow` since F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, then calls `openNewGameDialog`), `public void openNewGameDialog()` (shows the modal `NewGameDialog`, then refreshes; `Main` calls it at startup when there is no game), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`, or `NO_GAME_MESSAGE` and a blank board when there is no game).
 
 ### `NewGameDialog` — UI (BEYOND CSC110: Swing)
 **Responsibility:** Lets the player pick the mode (radio buttons) and type names; calls `manager.startNewGame` and shows its message in red until it returns `""` or the player cancels. In Vs Computer the O box is greyed out and shows "Computer". A modal `JDialog` (D14).
 
 ### `HistoryWindow` — UI (BEYOND CSC110: Swing)
-**Responsibility:** Player box, mode drop-down (All / 2 Players / Vs Computer), list of games, totals line, **Review** button. Calls `filterHistory` and `getTotalsText`; Review shows `getReviewText()` in a message box.
+**Responsibility:** Player box, mode drop-down (All / 2 Players / Vs Computer), table of games (# · X · O · Mode · Result · Moves), totals line, **Review** button. A modal `JDialog` that re-filters as you type (D15). Calls `filterHistory` and `getTotalsText`; Review shows `getReviewText()` in a message box. Built in F8 with the filter and table; totals come in F10, Review in F9.
 
 ### `Main`
 **Responsibility:** Creates `GameFileStore("data")`, loads the history and the current game, builds `GameManager`, opens `GameWindow` (which opens `NewGameDialog` if there is no current game).

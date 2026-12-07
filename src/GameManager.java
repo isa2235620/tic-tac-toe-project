@@ -3,9 +3,10 @@ import java.util.Random;
 
 // Owns the current game and the history of completed games, and enforces the app-wide rules.
 // So far: checking names and starting a game, the computer's move in Vs Computer mode,
-// and recording each finished game in the history exactly once.
+// recording each finished game in the history exactly once, and filtering the history.
 public class GameManager {
     public static final String NO_GAME_MESSAGE = "Click New game to start.";
+    public static final String ALL_MODES = "All"; // filter choice meaning "any mode"
 
     private Game currentGame;        // null until a game is started or loaded
     private ArrayList<Game> history; // completed games, oldest first
@@ -74,6 +75,21 @@ public class GameManager {
         ArrayList<Integer> empty = currentGame.getEmptySquares();
         int index = random.nextInt(empty.size());
         return empty.get(index);
+    }
+
+    // Returns a new list of the history games that match both filters.
+    // A blank player means "any player"; ALL_MODES means "any mode". The history itself is not changed.
+    public ArrayList<Game> filterHistory(String player, String mode) {
+        player = player.trim();
+        ArrayList<Game> matches = new ArrayList<Game>();
+        for (Game game : history) {
+            boolean playerOk = player.equals("") || game.hasPlayer(player);
+            boolean modeOk = mode.equals(ALL_MODES) || game.getMode().equals(mode);
+            if (playerOk && modeOk) {
+                matches.add(game);
+            }
+        }
+        return matches;
     }
 
     public Game getCurrentGame() {

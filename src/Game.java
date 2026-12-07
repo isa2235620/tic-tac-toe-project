@@ -142,6 +142,11 @@ public class Game {
         return getMarkAt(a).equals(mark) && getMarkAt(b).equals(mark) && getMarkAt(c).equals(mark);
     }
 
+    // True if name is the X or the O player, ignoring upper/lower case ("isa" matches "Isa").
+    public boolean hasPlayer(String name) {
+        return xName.equalsIgnoreCase(name) || oName.equalsIgnoreCase(name);
+    }
+
     public String getMode() {
         return mode;
     }

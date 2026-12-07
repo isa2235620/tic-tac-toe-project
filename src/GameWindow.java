@@ -64,13 +64,12 @@ public class GameWindow extends JFrame {
         return board;
     }
 
-    // History (F8) is greyed out until that feature is built.
     private JPanel makeButtonRow() {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         JButton newGameButton = new JButton("New game");
         JButton historyButton = new JButton("History");
         newGameButton.addActionListener(e -> onNewGame());
-        historyButton.setEnabled(false);
+        historyButton.addActionListener(e -> openHistory());
         row.add(newGameButton);
         row.add(historyButton);
         return row;
@@ -97,6 +96,12 @@ public class GameWindow extends JFrame {
             }
         }
         openNewGameDialog();
+    }
+
+    // Shows the History window. It is modal, so play continues after it is closed.
+    private void openHistory() {
+        HistoryWindow history = new HistoryWindow(this, manager);
+        history.setVisible(true);
     }
 
     // Shows the New game dialog. The dialog is modal, so the next line runs only after it closes.
