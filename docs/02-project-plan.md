@@ -55,7 +55,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F10 W/D/L totals for the filtered list
 - [x] F11 Clear error messages (blank/duplicate names, taken square, game over)
 - [x] F12 Auto-save and resume of the current game
-- [ ] F13 Save/load history
+- [x] F13 Save/load history
 - [ ] F14 Sample `data/history.txt` with about 6 games (both modes, a few players, including a draw)
 ### Should (makes it good)
 - [x] Clear confirmation before New game throws away an unfinished game ("Discard this game?")
@@ -102,6 +102,6 @@ Models and rules first (tested), then the Swing UI, then save/load, then polish.
 | 10 | Filter mode "Vs Computer", player blank | Only computer games, with X wins / O wins / draws | ☐ |
 | 11 | Select a game → Review | Names, mode, result, numbered move list, final board | ☐ |
 | 12 | Start a game, make 2 moves, close the app, run it again | Same board, same names, same player's turn | ☐ |
-| 13 | Finish a game, close the app, reopen, open History | The game is in the history. A new, empty game starts | ☐ |
+| 13 | Finish a game, close the app, reopen, open History | The game is in the history. A new, empty game starts | ☑ |
 | 14 | Fresh download, run `bash run.sh`, open History | The sample games from `data/history.txt` appear | ☐ |
-| 15 | Mid-game, click New game and start another | The abandoned game is not in the history, and totals don't change | ☐ |
+| 15 | Mid-game, click New game and start another | The abandoned game is not in the history, and totals don't change | ☑ |

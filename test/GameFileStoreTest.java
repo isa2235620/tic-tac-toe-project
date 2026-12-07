@@ -4,12 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import java.io.File;
 import java.io.PrintWriter;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-// Tests saving and loading the unfinished game: a round trip gives back the same game,
-// and a missing or broken save file loads as "no saved game" instead of crashing.
+// Tests saving and loading the unfinished game and the history: a round trip gives back the same
+// games, and a missing or broken save file loads as "nothing saved" instead of crashing.
 public class GameFileStoreTest {
 
     // JUnit makes a new empty folder for each test, so the real data/ folder is never touched.
@@ -59,5 +60,49 @@ public class GameFileStoreTest {
         writer.println("2 Players|Isa|Sam|5,abc");
         writer.close();
         assertNull(store.loadCurrentGame());
+    }
+
+    @Test
+    void savedHistoryLoadsBackWithSameGamesResultsAndOrder() {
+        GameFileStore store = new GameFileStore(tempFolder.toString());
+        ArrayList<Game> history = new ArrayList<Game>();
+        history.add(playedGame(Game.TWO_PLAYERS, "Isa", "Sam", new int[] {1, 4, 2, 5, 3}));
+        history.add(playedGame(Game.TWO_PLAYERS, "Sam", "Lee", new int[] {1, 2, 3, 5, 4, 6, 8, 7, 9}));
+        store.saveHistory(history);
+
+        ArrayList<Game> loaded = store.loadHistory();
+        assertEquals(2, loaded.size());
+        assertEquals("Isa wins", loaded.get(0).getResultText());
+        assertEquals("1,4,2,5,3", loaded.get(0).getMovesText());
+        assertEquals("Draw", loaded.get(1).getResultText());
+        assertEquals("Sam", loaded.get(1).getXName());
+        assertEquals("Lee", loaded.get(1).getOName());
+    }
+
+    @Test
+    void missingHistoryIsEmptyAndBadOrUnfinishedLinesAreSkipped() throws Exception {
+        GameFileStore store = new GameFileStore(tempFolder.toString());
+        assertEquals(0, store.loadHistory().size());
+
+        PrintWriter writer = new PrintWriter(new File(tempFolder.toFile(), "history.txt"));
+        writer.println("2 Players|Isa|Sam|1,4,2,5,3");
+        writer.println("this line is broken");
+        writer.println("2 Players|Isa|Sam|5,1");
+        writer.println("Vs Computer|Isa|Computer|5,1,9,3,7,2");
+        writer.close();
+
+        ArrayList<Game> loaded = store.loadHistory();
+        assertEquals(2, loaded.size());
+        assertEquals("1,4,2,5,3", loaded.get(0).getMovesText());
+        assertEquals("Computer wins", loaded.get(1).getResultText());
+    }
+
+    // A game with these moves already played, in order.
+    private Game playedGame(String mode, String xName, String oName, int[] squares) {
+        Game game = new Game(mode, xName, oName);
+        for (int square : squares) {
+            game.makeMove(square);
+        }
+        return game;
     }
 }

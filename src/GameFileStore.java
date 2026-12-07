@@ -1,13 +1,15 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 // Saves games to plain text files in one folder and loads them back.
 // Each game is one line: mode|xName|oName|moves. A missing file means "nothing saved yet",
-// and a line that can't be read is treated as no game instead of crashing.
+// and a line that can't be read is skipped (treated as no game) instead of crashing.
 public class GameFileStore {
     private static final String CURRENT_GAME_FILE = "current-game.txt";
+    private static final String HISTORY_FILE = "history.txt";
 
     private String folder;
 
@@ -33,6 +35,28 @@ public class GameFileStore {
     // Empties current-game.txt, so the next start has no game to resume.
     public void clearCurrentGame() {
         writeText(CURRENT_GAME_FILE, "");
+    }
+
+    // Rewrites history.txt with every completed game, one line each, oldest first.
+    public void saveHistory(ArrayList<Game> history) {
+        String text = "";
+        for (Game game : history) {
+            text = text + toLine(game) + "\n";
+        }
+        writeText(HISTORY_FILE, text);
+    }
+
+    // The completed games in history.txt, in file order. Bad or unfinished lines are skipped;
+    // a missing file gives an empty list.
+    public ArrayList<Game> loadHistory() {
+        ArrayList<Game> history = new ArrayList<Game>();
+        for (String line : readAllLines(HISTORY_FILE)) {
+            Game game = fromLine(line);
+            if (game != null && game.isOver()) {
+                history.add(game);
+            }
+        }
+        return history;
     }
 
     // One game as one line, e.g. "2 Players|Isa|Sam|5,1,9".
@@ -93,6 +117,23 @@ public class GameFileStore {
         } catch (FileNotFoundException e) {
             return "";
         }
+    }
+
+    // Every line of the file, or an empty list if the file is missing.
+    private ArrayList<String> readAllLines(String fileName) {
+        ArrayList<String> lines = new ArrayList<String>();
+        // BEYOND CSC110: File points to a file on disk; try/catch handles "the file isn't there".
+        File file = new File(folder, fileName);
+        try {
+            Scanner scanner = new Scanner(file);
+            while (scanner.hasNextLine()) {
+                lines.add(scanner.nextLine());
+            }
+            scanner.close();
+        } catch (FileNotFoundException e) {
+            // Nothing saved yet: the list stays empty.
+        }
+        return lines;
     }
 
     // Replaces the whole file with this text, making the folder first if needed.

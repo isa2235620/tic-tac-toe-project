@@ -141,7 +141,7 @@ Constants: `ALL_MODES = "All"` (for the filter), `NO_GAME_MESSAGE = "Click New g
 | `Game loadCurrentGame()` | the saved game, or `null` if missing/empty/bad |
 | `void clearCurrentGame()` | empty `current-game.txt` (game ended) |
 | `void saveHistory(ArrayList<Game> history)` | rewrite `history.txt`, one line per game |
-| `ArrayList<Game> loadHistory()` | all readable lines; empty list if file missing |
+| `ArrayList<Game> loadHistory()` | all readable lines that replay to a completed game, in file order; empty list if file missing |
 | `private String toLine(Game game)` | `mode\|xName\|oName\|moves` |
 | `private Game fromLine(String line)` | split on `\|`, make a `Game`, replay moves with `makeMove` (D11); `null` if bad |
 
@@ -149,7 +149,7 @@ Constants: `ALL_MODES = "All"` (for the filter), `NO_GAME_MESSAGE = "Click New g
 
 ### `GameWindow` — UI (BEYOND CSC110: Swing, extends `JFrame`)
 **Responsibility:** The main window: 3×3 square buttons, status line, **New game** and **History** buttons.
-Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 without `store`; the `store` parameter was added in F12, which saves right after a new game starts and after every successful move; the History button opens `HistoryWindow` since F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, then calls `openNewGameDialog`), `public void openNewGameDialog()` (shows the modal `NewGameDialog`, then refreshes; `Main` calls it at startup when there is no game), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`, or `NO_GAME_MESSAGE` and a blank board when there is no game).
+Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 without `store`; the `store` parameter was added in F12, which saves right after a new game starts and after every successful move; the History button opens `HistoryWindow` since F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame` (history saving added in F13)), `private void onNewGame()` (asks "Discard this game?" if unfinished, then calls `openNewGameDialog`), `public void openNewGameDialog()` (shows the modal `NewGameDialog`, then refreshes; `Main` calls it at startup when there is no game), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`, or `NO_GAME_MESSAGE` and a blank board when there is no game).
 
 ### `NewGameDialog` — UI (BEYOND CSC110: Swing)
 **Responsibility:** Lets the player pick the mode (radio buttons) and type names; calls `manager.startNewGame` and shows its message in red until it returns `""` or the player cancels. In Vs Computer the O box is greyed out and shows "Computer". A modal `JDialog` (D14).

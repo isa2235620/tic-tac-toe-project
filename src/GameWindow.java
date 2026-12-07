@@ -90,10 +90,12 @@ public class GameWindow extends JFrame {
         refresh();
     }
 
-    // Saves the game if it is still going; once it is over, clears the save so it won't resume (D6).
+    // Saves the game if it is still going. Once it is over, saves the history (which now includes it)
+    // and clears the current-game save so it won't resume (D6).
     private void saveCurrentGame() {
         Game game = manager.getCurrentGame();
         if (game.isOver()) {
+            store.saveHistory(manager.getHistory());
             store.clearCurrentGame();
         } else {
             store.saveCurrentGame(game);

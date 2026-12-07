@@ -196,3 +196,18 @@ You'll use these in your write-up and slides. Template:
   whose turn it is, so they always match the moves (D11). Replaying also reuses the tested rules and
   rejects a broken file.
 - **Next:** /build-feature F13 (save/load history).
+
+## 2026-12-07 — F13: Save/load history
+- **Goal:** Save completed games to data/history.txt and load them back on startup, so History
+  survives closing the app.
+- **What I asked for:** Build F13. Claude proposed saveHistory/loadHistory in GameFileStore (reusing
+  the F12 line format), saving the history when a game ends, loading it in Main, and 2 tests. I said
+  "go" and required that only completed games go into the history and that past games, results and
+  their order are the same after closing and reopening.
+- **How I steered / corrected Claude:** I set the "completed games only" and "keep the order and results"
+  rules (loadHistory skips any line that isn't a finished game). I manually tested four scenarios:
+  a win, a draw, restarting to see both in History in order, and an abandoned game not appearing after
+  a restart. All worked.
+- **What I learned:** In `game != null && game.isOver()`, the null check stops a broken line from
+  causing a NullPointerException. Because && short-circuits, the order of the two checks matters.
+- **Next:** /build-feature F14 (sample data/history.txt).
