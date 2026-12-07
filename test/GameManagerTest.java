@@ -71,6 +71,15 @@ public class GameManagerTest {
     }
 
     @Test
+    void rejectsNameWithBarCharacter() {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        // "|" separates the fields in the save file, so a name can't contain it.
+        assertEquals("Names can't contain the | character.",
+                manager.startNewGame(Game.TWO_PLAYERS, "Isa|Sam", "Lee"));
+        assertEquals(null, manager.getCurrentGame());
+    }
+
+    @Test
     void newGameKeepsHistoryAndDropsUnfinishedGame() {
         // One finished game already in the history: X wins the top row.
         Game finished = new Game(Game.TWO_PLAYERS, "Isa", "Sam");

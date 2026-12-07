@@ -37,6 +37,14 @@ public class GameTest {
     }
 
     @Test
+    void rejectsMoveAfterGameOverAndKeepsBoard() {
+        Game game = play(new int[] {1, 4, 2, 5, 3}); // X wins on the top row
+        assertEquals("Game over: click New game to play again.", game.makeMove(9));
+        assertEquals("", game.getMarkAt(9));
+        assertEquals("1,4,2,5,3", game.getMovesText());
+    }
+
+    @Test
     void detectsRowColumnDiagonalWinsAndDraw() {
         Game row = play(new int[] {1, 4, 2, 5, 3});
         assertEquals(Game.X_WINS, row.getResult());

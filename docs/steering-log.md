@@ -167,3 +167,18 @@ You'll use these in your write-up and slides. Template:
   a loss because the list was already filtered to games the player was in. The method trusts its
   caller to pass the filtered list.
 - **Next:** /build-feature F11 (clear error messages).
+
+## 2026-12-07 — F11: Clear error messages
+- **Goal:** Make sure every bad input shows a clear message: blank/duplicate names, "|" in a name,
+  taken square, and clicking after the game is over.
+- **What I asked for:** Build F11. Claude found the messages were already built during F1/F4/F7 and
+  proposed only adding the two missing tests. I said "go", told it to keep the existing messages
+  unchanged, and to make sure any temporary changes were restored.
+- **How I steered / corrected Claude:** I limited the change to tests only and required the temporary
+  "break the code to see the tests fail" step to be undone (Claude restored from backups; src/ matched
+  the last commit). I manually tested all five error messages in the app. I also answered Claude's quiz
+  correctly even though its question named the wrong check (the "|" check instead of the game-over check).
+- **What I learned:** GameManager.playMove treats "" from makeMove as a successful move. Without the
+  game-over message, clicking after a win recorded the same game in the history twice, so that check
+  protects the history and isn't only a friendly message.
+- **Next:** /build-feature F12 (auto-save and resume the current game).

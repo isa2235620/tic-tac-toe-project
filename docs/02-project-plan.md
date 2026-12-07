@@ -53,7 +53,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F8 History window filter by player name and mode
 - [x] F9 Review button: players, mode, result, numbered move list, final board as text
 - [x] F10 W/D/L totals for the filtered list
-- [ ] F11 Clear error messages (blank/duplicate names, taken square, game over)
+- [x] F11 Clear error messages (blank/duplicate names, taken square, game over)
 - [ ] F12 Auto-save and resume of the current game
 - [ ] F13 Save/load history
 - [ ] F14 Sample `data/history.txt` with about 6 games (both modes, a few players, including a draw)
