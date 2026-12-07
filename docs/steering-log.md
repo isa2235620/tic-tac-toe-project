@@ -101,3 +101,14 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** Array indexes start at 0 but the game's squares are numbered 1–9, so each
   button uses square = i + 1; using i would break the top-left square and shift every move by one.
 - **Next:** /build-feature F4 (New game dialog), then wire in Vs Computer (F5, manual test 7).
+
+## 2026-12-06 — F4: New game dialog (+ F5 wired in)
+- **Goal:** Build the New game dialog (mode + names), with name checks in GameManager, and
+  wire Vs Computer mode into the game window.
+- **What I asked for:** Build F4 with the "Discard this game?" confirmation, reject blank and
+  duplicate player names, and automatically set O's name to "Computer" in Vs Computer mode.
+- **How I steered / corrected Claude:** I asked for those three rules to be included in F4. I ran
+  the app myself and confirmed manual tests 6 and 7 passed before F4 and F5 were ticked.
+- **What I learned:** I learned why the computer's name must be assigned before checking for
+  duplicate names.
+- **Next:** /build-feature F6 (New game keeps the history).

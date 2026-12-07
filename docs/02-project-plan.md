@@ -46,8 +46,8 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F1 Board & turns: place X/O on an empty square, then switch turns
 - [x] F2 Win (rows, columns, diagonals) & draw detection
 - [x] F3 Game window: 3×3 buttons + status line ("Isa's turn (X)", "Isa wins!", "Draw")
-- [ ] F4 New game dialog: choose the mode and enter names
-- [ ] F5 Vs Computer: the computer plays a random empty square *(model + tests done Dec 5; tick after it's wired into the game window with F3/F4 and manual test 7 passes)*
+- [x] F4 New game dialog: choose the mode and enter names
+- [x] F5 Vs Computer: the computer plays a random empty square
 - [ ] F6 New game button that keeps the history
 - [ ] F7 History: each completed game is recorded with names, mode, result, and moves
 - [ ] F8 History window filter by player name and mode
@@ -58,7 +58,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [ ] F13 Save/load history
 - [ ] F14 Sample `data/history.txt` with about 6 games (both modes, a few players, including a draw)
 ### Should (makes it good)
-- [ ] Clear confirmation before New game throws away an unfinished game ("Discard this game?")
+- [x] Clear confirmation before New game throws away an unfinished game ("Discard this game?")
 - [ ] Skip unreadable lines in a save file instead of crashing
 ### Could (stretch)
 - [ ] Highlight the winning row in color (D2). Only add this after Dec 7 if everything else works.
@@ -95,8 +95,8 @@ Models and rules first (tested), then the Swing UI, then save/load, then polish.
 | 3 | Play 1, 2, 5, 3, 9 (diagonal); in a new game, play 1, 2, 4, 3, 7 (column) | Both are detected as X wins | ☐ |
 | 4 | Click a square that already has a mark | "That square is already taken." Board unchanged, same player's turn | ✅ |
 | 5 | After a win, click an empty square | "Game over: click New game to play again." | ✅ |
-| 6 | New game with a blank name, or both names "Isa" | A clear error message. The game does not start | ☐ |
-| 7 | New game, Vs Computer, name Isa. Click any square | The computer (O) places a mark on an empty square right away | ☐ |
+| 6 | New game with a blank name, or both names "Isa" | A clear error message. The game does not start | ✅ |
+| 7 | New game, Vs Computer, name Isa. Click any square | The computer (O) places a mark on an empty square right away | ✅ |
 | 8 | Finish a game, click New game, open History | The finished game is still listed, once | ☐ |
 | 9 | Open History, filter player "isa" | Only games where Isa was X or O, with Isa's W/D/L totals | ☐ |
 | 10 | Filter mode "Vs Computer", player blank | Only computer games, with X wins / O wins / draws | ☐ |

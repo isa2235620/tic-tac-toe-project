@@ -2,8 +2,10 @@ import java.util.ArrayList;
 import java.util.Random;
 
 // Owns the current game and the history of completed games, and enforces the app-wide rules.
-// So far: starting a game and making the computer move in Vs Computer mode.
+// So far: checking names and starting a game, and making the computer move in Vs Computer mode.
 public class GameManager {
+    public static final String NO_GAME_MESSAGE = "Click New game to start.";
+
     private Game currentGame;        // null until a game is started or loaded
     private ArrayList<Game> history; // completed games, oldest first
     private Random random;           // picks the computer's square
@@ -15,19 +17,43 @@ public class GameManager {
         this.random = new Random();
     }
 
-    // Starts a new game and drops any unfinished one. In Vs Computer, O is always "Computer".
-    // Returns "" if it worked.
+    // Starts a new game and drops any unfinished one (it is not recorded). In Vs Computer, O is always
+    // "Computer". Returns "" if it worked, or a message saying what is wrong (the current game is kept).
     public String startNewGame(String mode, String xName, String oName) {
+        xName = xName.trim();
+        oName = oName.trim();
         if (mode.equals(Game.VS_COMPUTER)) {
             oName = Game.COMPUTER_NAME;
         }
-        currentGame = new Game(mode, xName.trim(), oName.trim());
+        String message = checkNames(xName, oName);
+        if (!message.equals("")) {
+            return message;
+        }
+        currentGame = new Game(mode, xName, oName);
+        return "";
+    }
+
+    // Names must not be blank, must not contain "|" (it separates fields in the save file),
+    // and must be different, ignoring upper/lower case. Returns "" or the message to show.
+    private String checkNames(String xName, String oName) {
+        if (xName.equals("") || oName.equals("")) {
+            return "Please enter a name for each player.";
+        }
+        if (xName.contains("|") || oName.contains("|")) {
+            return "Names can't contain the | character.";
+        }
+        if (xName.equalsIgnoreCase(oName)) {
+            return "The two players need different names.";
+        }
         return "";
     }
 
     // The human plays a square. In Vs Computer, the computer answers right away
     // unless the move failed or the game just ended. Returns "" or an error message.
     public String playMove(int square) {
+        if (currentGame == null) {
+            return NO_GAME_MESSAGE;
+        }
         String message = currentGame.makeMove(square);
         if (!message.equals("")) {
             return message;

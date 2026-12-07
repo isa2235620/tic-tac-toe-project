@@ -102,7 +102,7 @@ Constants: `TWO_PLAYERS = "2 Players"`, `VS_COMPUTER = "Vs Computer"`, `COMPUTER
 ### `GameManager` — manager
 **Responsibility:** Owns the current game and the history, and enforces the app-wide rules: valid names, the computer's move, recording each completed game exactly once, filtering, and totals.
 
-Constant: `ALL_MODES = "All"` (for the filter).
+Constants: `ALL_MODES = "All"` (for the filter), `NO_GAME_MESSAGE = "Click New game to start."` (status line / click with no game).
 
 | Fields (all private) | Type | Meaning |
 |---|---|---|
@@ -114,9 +114,9 @@ Constant: `ALL_MODES = "All"` (for the filter).
 |---|---|
 | `GameManager(ArrayList<Game> history, Game savedGame)` | starts from loaded data (`savedGame` may be `null`) |
 | `String startNewGame(String mode, String xName, String oName)` | trims names, checks them (D4, D13); if OK replaces `currentGame` (the unfinished one is dropped, not recorded: D6). In Vs Computer, `oName` is ignored and set to `"Computer"` |
-| `String playMove(int square)` | human move via `makeMove`; if OK and Vs Computer and not over → computer move; if the game just ended → add to `history`. Returns the error or `""` |
+| `String playMove(int square)` | `NO_GAME_MESSAGE` (`"Click New game to start."`) if there is no current game; else human move via `makeMove`; if OK and Vs Computer and not over → computer move; if the game just ended → add to `history`. Returns the error or `""` |
 | `private int chooseComputerSquare()` | random square from `currentGame.getEmptySquares()` (D1) |
-| `private String checkNames(String mode, String xName, String oName)` | `""` or the message (D14): `"Please enter a name for each player."`, `"Names can't contain the \| character."`, or `"The two players need different names."` (ignoring case) |
+| `private String checkNames(String xName, String oName)` | called after trimming and after O is set to `"Computer"` in Vs Computer; `""` or the message (D14): `"Please enter a name for each player."`, `"Names can't contain the \| character."`, or `"The two players need different names."` (ignoring case) |
 | `ArrayList<Game> filterHistory(String player, String mode)` | games matching player (blank = any) and mode (`ALL_MODES` = any) |
 | `String getTotalsText(ArrayList<Game> games, String player)` | with player: `"Isa: 3 wins, 1 draw, 2 losses"`; blank: `"X wins: 3, O wins: 2, Draws: 1"` (D5) |
 | `Game getCurrentGame()`, `ArrayList<Game> getHistory()` | getters |
@@ -145,10 +145,10 @@ Constant: `ALL_MODES = "All"` (for the filter).
 
 ### `GameWindow` — UI (BEYOND CSC110: Swing, extends `JFrame`)
 **Responsibility:** The main window: 3×3 square buttons, status line, **New game** and **History** buttons.
-Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 as `GameWindow(GameManager manager)`; the `store` parameter is added with saving in F12. New game / History buttons stay disabled until F4 / F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, opens `NewGameDialog`), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`).
+Key methods: `GameWindow(GameManager manager, GameFileStore store)` (built in F3 as `GameWindow(GameManager manager)`; the `store` parameter is added with saving in F12. History button stays disabled until F8), `private void onSquareClicked(int square)` (calls `manager.playMove`; shows the message if not `""`; saves the current game; if the game is over, calls `saveHistory` + `clearCurrentGame`), `private void onNewGame()` (asks "Discard this game?" if unfinished, then calls `openNewGameDialog`), `public void openNewGameDialog()` (shows the modal `NewGameDialog`, then refreshes; `Main` calls it at startup when there is no game), `private void refresh()` (button text from `getMarkAt`, status from `getStatusText`, or `NO_GAME_MESSAGE` and a blank board when there is no game).
 
 ### `NewGameDialog` — UI (BEYOND CSC110: Swing)
-**Responsibility:** Lets the player pick the mode and type names; calls `manager.startNewGame` and shows its message until it returns `""` or the player cancels.
+**Responsibility:** Lets the player pick the mode (radio buttons) and type names; calls `manager.startNewGame` and shows its message in red until it returns `""` or the player cancels. In Vs Computer the O box is greyed out and shows "Computer". A modal `JDialog` (D14).
 
 ### `HistoryWindow` — UI (BEYOND CSC110: Swing)
 **Responsibility:** Player box, mode drop-down (All / 2 Players / Vs Computer), list of games, totals line, **Review** button. Calls `filterHistory` and `getTotalsText`; Review shows `getReviewText()` in a message box.

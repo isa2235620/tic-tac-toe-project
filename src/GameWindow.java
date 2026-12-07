@@ -64,12 +64,12 @@ public class GameWindow extends JFrame {
         return board;
     }
 
-    // New game (F4) and History (F8) are greyed out until those features are built.
+    // History (F8) is greyed out until that feature is built.
     private JPanel makeButtonRow() {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         JButton newGameButton = new JButton("New game");
         JButton historyButton = new JButton("History");
-        newGameButton.setEnabled(false);
+        newGameButton.addActionListener(e -> onNewGame());
         historyButton.setEnabled(false);
         row.add(newGameButton);
         row.add(historyButton);
@@ -86,13 +86,41 @@ public class GameWindow extends JFrame {
         refresh();
     }
 
-    // Redraws every square and the status line from the current game.
+    // If a game is still going, asks before throwing it away (it will not be in the history).
+    private void onNewGame() {
+        Game game = manager.getCurrentGame();
+        if (game != null && !game.isOver()) {
+            int answer = JOptionPane.showConfirmDialog(this, "Discard this game?", "New game",
+                    JOptionPane.YES_NO_OPTION);
+            if (answer != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+        openNewGameDialog();
+    }
+
+    // Shows the New game dialog. The dialog is modal, so the next line runs only after it closes.
+    public void openNewGameDialog() {
+        NewGameDialog dialog = new NewGameDialog(this, manager);
+        dialog.setVisible(true);
+        refresh();
+    }
+
+    // Redraws every square and the status line from the current game (blank board if there is none yet).
     private void refresh() {
         Game game = manager.getCurrentGame();
         for (int i = 0; i < 9; i++) {
-            showSquare(squareButtons[i], i + 1, game.getMarkAt(i + 1));
+            String mark = "";
+            if (game != null) {
+                mark = game.getMarkAt(i + 1);
+            }
+            showSquare(squareButtons[i], i + 1, mark);
         }
-        statusLabel.setText(game.getStatusText());
+        if (game == null) {
+            statusLabel.setText(GameManager.NO_GAME_MESSAGE);
+        } else {
+            statusLabel.setText(game.getStatusText());
+        }
     }
 
     // An empty square shows its number in small grey text; a taken square shows a big red X or blue O.

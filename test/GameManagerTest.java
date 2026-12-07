@@ -1,11 +1,13 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 
-// Tests the app-wide rules in GameManager: the computer's move in Vs Computer mode.
+// Tests the app-wide rules in GameManager: checking names for a new game,
+// and the computer's move in Vs Computer mode.
 public class GameManagerTest {
 
     // Makes a Vs Computer game that already has these moves, then a manager that resumes it.
@@ -47,5 +49,30 @@ public class GameManagerTest {
         Game game = manager.getCurrentGame();
         assertEquals(Game.X_WINS, game.getResult());
         assertEquals(5, game.getMoves().size());
+    }
+
+    @Test
+    void rejectsBlankName() {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        assertEquals("Please enter a name for each player.",
+                manager.startNewGame(Game.TWO_PLAYERS, "   ", "Sam"));
+    }
+
+    @Test
+    void rejectsSameNamesIgnoringCase() {
+        GameManager manager = new GameManager(new ArrayList<Game>(), null);
+        assertEquals("The two players need different names.",
+                manager.startNewGame(Game.TWO_PLAYERS, "Isa", " isa "));
+        // In Vs Computer, O is "Computer", so X can't also be called that.
+        assertEquals("The two players need different names.",
+                manager.startNewGame(Game.VS_COMPUTER, "computer", ""));
+    }
+
+    @Test
+    void failedStartKeepsCurrentGame() {
+        GameManager manager = managerWithSavedGame(new int[] {5, 1});
+        Game before = manager.getCurrentGame();
+        manager.startNewGame(Game.TWO_PLAYERS, "", "");
+        assertSame(before, manager.getCurrentGame());
     }
 }
