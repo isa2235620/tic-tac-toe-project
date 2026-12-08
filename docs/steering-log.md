@@ -224,3 +224,16 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** The result isn't saved. fromLine() replays the saved moves through Game, and the
   game logic decides the win or draw, so the file can never disagree with the moves.
 - **Next:** All Must features (F1–F14) are done; feature freeze. Next: /final-writeup.
+
+## 2026-12-07 — Final write-up (Part 1 concept map + Part 2 draft)
+- **Goal:** Fill in docs/concept-map.md and draft the factual parts of docs/final-writeup.md and README.md.
+- **What I asked for:** Run /final-writeup. Claude filled the concept map with 1–2 code examples per
+  CSC110 concept (marking do-while, break, casting and 2D arrays as "Not used" with a reason) and asked
+  me to pick my top 3.
+- **How I steered / corrected Claude:** I chose my top 3 concepts (if/else validation, for-each
+  filtering, encapsulation) and wrote why each matters in my own words; Claude used them unchanged.
+  The reflection sections (8–10) are left for me to write myself.
+- **What I learned:** My code doesn't use some CSC110 concepts (do-while, break, 2D arrays), and I can
+  explain why: early returns replace break, and a 1D board numbered 1–9 matches the save file.
+- **Next:** Write sections 8–10, add the README screenshot, re-run and tick manual tests 3, 8–12, 14;
+  then /checkpoint with tag `final` and /demo-prep.

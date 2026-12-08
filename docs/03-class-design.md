@@ -97,6 +97,7 @@ Constants: `TWO_PLAYERS = "2 Players"`, `VS_COMPUTER = "Vs Computer"`, `COMPUTER
 | `private void updateResult(String mark)` | after each move: did `mark` (the mover) win? else board full → draw |
 | `private boolean hasThreeInARow(String mark)` | calls `isLine` for the 8 lines (3 rows, 3 columns, 2 diagonals) |
 | `private boolean isLine(String mark, int a, int b, int c)` | are these three squares all `mark`? |
+| `private String getBoardText()` | final board as 3 rows like `X \| O \| .` (used by `getReviewText`; added in F9) |
 | getters | `getMode`, `getXName`, `getOName`, `getResult`, `getMoves` (no setters: a game only changes through `makeMove`) |
 
 **CSC110 concepts shown:** class with private fields and a constructor, `String` constants, arrays, `ArrayList<Integer>`, loops, `if/else`, methods with return values, private helper methods, `equalsIgnoreCase`.
@@ -144,6 +145,9 @@ Constants: `ALL_MODES = "All"` (for the filter), `NO_GAME_MESSAGE = "Click New g
 | `ArrayList<Game> loadHistory()` | all readable lines that replay to a completed game, in file order; empty list if file missing |
 | `private String toLine(Game game)` | `mode\|xName\|oName\|moves` |
 | `private Game fromLine(String line)` | split on `\|`, make a `Game`, replay moves with `makeMove` (D11); `null` if bad |
+| `private int toSquare(String text)` | the square number, or `0` (never legal) if the text isn't a whole number (added in F12) |
+| `private String readFirstLine(String fileName)` / `private ArrayList<String> readAllLines(String fileName)` | read a file; `""` / empty list if it's missing (added in F12/F13) |
+| `private void writeText(String fileName, String text)` | replace a file's contents, creating the folder if needed (added in F12) |
 
 **CSC110 concepts shown:** `Scanner` reading lines, `String.split`, `Integer.parseInt`, loops, `ArrayList`. BEYOND CSC110: `File`, `PrintWriter`, try/catch.
 

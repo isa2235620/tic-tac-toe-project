@@ -59,7 +59,7 @@ maps to at least one feature (F1–F14, listed under "Features by priority").
 - [x] F14 Sample `data/history.txt` with about 6 games (both modes, a few players, including a draw)
 ### Should (makes it good)
 - [x] Clear confirmation before New game throws away an unfinished game ("Discard this game?")
-- [ ] Skip unreadable lines in a save file instead of crashing
+- [x] Skip unreadable lines in a save file instead of crashing (built in F12/F13, tested by `missingOrBrokenFileLoadsAsNoGame` and `missingHistoryIsEmptyAndBadOrUnfinishedLinesAreSkipped`)
 ### Could (stretch)
 - [ ] Highlight the winning row in color (D2). Only add this after Dec 7 if everything else works.
 
