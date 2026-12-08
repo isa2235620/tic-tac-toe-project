@@ -237,3 +237,19 @@ You'll use these in your write-up and slides. Template:
   explain why: early returns replace break, and a 1D board numbered 1–9 matches the save file.
 - **Next:** Write sections 8–10, add the README screenshot, re-run and tick manual tests 3, 8–12, 14;
   then /checkpoint with tag `final` and /demo-prep.
+
+## 2026-12-07 — Final write-up (Part 3: reflections, screenshot, final manual tests)
+- **Goal:** Write sections 8–10 of docs/final-writeup.md, take the README screenshot, and finish
+  the remaining manual tests (3, 8–12, 14).
+- **What I asked for:** I asked Claude to review my steering log and guide me through sections 8–10
+  one at a time while I wrote my own answers. Then I asked it to launch the app so I could take
+  the screenshot and run the tests.
+- **How I steered / corrected Claude:** I wrote all three reflection sections myself. Claude only
+  fixed spelling and one word choice ("appearing" → "appealing"). I kept my own wording instead of
+  using Claude's optional suggestions. I ran manual tests 3, 8–12 and 14 myself (all passed), took
+  the screenshot, and restored data/history.txt with git checkout. I also asked Claude to make sure
+  the unfinished Test 12 game would not be part of the submission.
+- **What I learned:** The unfinished game is saved in data/current-game.txt, which .gitignore leaves
+  out of Git, so only the sample history.txt is submitted. Test 14 had to come before playing,
+  because finished games are added to history.txt.
+- **Next:** /demo-prep.

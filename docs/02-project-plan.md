@@ -92,16 +92,16 @@ Models and rules first (tested), then the Swing UI, then save/load, then polish.
 |---|---|---|---|
 | 1 | New game, 2 Players, names Isa / Sam. Click squares 1, 4, 2, 5, 3 | X marks the top row. Status: "Isa wins!" | ✅ |
 | 2 | 2 Players: play 1, 2, 3, 5, 4, 6, 8, 7, 9 | Board is full, status: "Draw" | ✅ |
-| 3 | Play 1, 2, 5, 3, 9 (diagonal); in a new game, play 1, 2, 4, 3, 7 (column) | Both are detected as X wins | ☐ |
+| 3 | Play 1, 2, 5, 3, 9 (diagonal); in a new game, play 1, 2, 4, 3, 7 (column) | Both are detected as X wins | ✅ |
 | 4 | Click a square that already has a mark | "That square is already taken." Board unchanged, same player's turn | ✅ |
 | 5 | After a win, click an empty square | "Game over: click New game to play again." | ✅ |
 | 6 | New game with a blank name, or both names "Isa" | A clear error message. The game does not start | ✅ |
 | 7 | New game, Vs Computer, name Isa. Click any square | The computer (O) places a mark on an empty square right away | ✅ |
-| 8 | Finish a game, click New game, open History | The finished game is still listed, once | ☐ |
-| 9 | Open History, filter player "isa" | Only games where Isa was X or O, with Isa's W/D/L totals | ☐ |
-| 10 | Filter mode "Vs Computer", player blank | Only computer games, with X wins / O wins / draws | ☐ |
-| 11 | Select a game → Review | Names, mode, result, numbered move list, final board | ☐ |
-| 12 | Start a game, make 2 moves, close the app, run it again | Same board, same names, same player's turn | ☐ |
+| 8 | Finish a game, click New game, open History | The finished game is still listed, once | ✅ |
+| 9 | Open History, filter player "isa" | Only games where Isa was X or O, with Isa's W/D/L totals | ✅ |
+| 10 | Filter mode "Vs Computer", player blank | Only computer games, with X wins / O wins / draws | ✅ |
+| 11 | Select a game → Review | Names, mode, result, numbered move list, final board | ✅ |
+| 12 | Start a game, make 2 moves, close the app, run it again | Same board, same names, same player's turn | ✅ |
 | 13 | Finish a game, close the app, reopen, open History | The game is in the history. A new, empty game starts | ☑ |
-| 14 | Fresh download, run `bash run.sh`, open History | The sample games from `data/history.txt` appear | ☐ |
+| 14 | Fresh download, run `bash run.sh`, open History | The sample games from `data/history.txt` appear | ✅ |
 | 15 | Mid-game, click New game and start another | The abandoned game is not in the history, and totals don't change | ☑ |

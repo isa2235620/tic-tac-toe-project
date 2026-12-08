@@ -86,8 +86,6 @@ Requires Java 21 or newer.
 - **The computer is not smart.** It picks a random empty square on purpose, which the requirements allow (D1).
 - **Player filter needs the whole name.** "is" does not find "Isa". Upper/lower case is ignored (D9).
 - **Save errors are silent.** If a save file can't be written, the message only goes to the terminal, not a pop-up. Broken lines in a save file are skipped without telling the user.
-- **No screenshot in the README yet.** `docs/images/screenshot.png` still needs to be taken.
-
 ## 7. Concept connections
 Full map with file and line references: [`docs/concept-map.md`](concept-map.md). My top 3:
 1. **`if/else` statements and validation** (`Game.makeMove`): These prevent players from selecting an occupied square, selecting an invalid square, or continuing to play after the game has ended.
@@ -95,22 +93,12 @@ Full map with file and line references: [`docs/concept-map.md`](concept-map.md).
 3. **Encapsulation** (`Game`'s private fields, no setters, `getMoves()` returns a copy): This protects the game's data from being changed incorrectly and ensures that moves follow the game's rules.
 
 ## 8. How I steered Claude (YOU)
-<!-- Pick 2–3 moments from docs/steering-log.md. For each: what Claude suggested or did → what you decided → why.
-Good candidates from your log:
- - Proposal: Claude recommended Coffee Shop or Sports League because of the deadline, and you chose Tic-tac-toe anyway. Why?
- - F11: you limited the change to tests only and required the "break the code" step to be undone. Why did that matter?
- - F14: you chose to restore the sample file by hand (D16) and set the checks it had to pass.
- - Throughout: you ran the app yourself before letting Claude tick a feature. -->
+Although Claude recommended other projects because of the deadline, I chose Tic-Tac-Toe because I was already familiar with the game and its rules. I felt that this would make it easier for me to develop and test the application. During automated testing, I made sure Claude undid the temporary changes to the code so the original application would continue to function correctly. Throughout the project, I also tested the application myself before allowing Claude to mark features as completed. This helped me verify that each feature worked as expected, identify potential errors, and better understand how the program worked.
 
 ## 9. What I learned (YOU)
-<!-- Questions to answer in your own words:
- - Which concept do you understand better now than at the start? (Maybe one of your top 3, or the
-   "square = i + 1" index lesson from F3, or why the game-over check protects the history from F11.)
- - What did you learn about building software in small steps, testing, or planning before coding?
- - What did you learn about working with an AI: what it was good at, and where you had to check it? -->
+One programming concept I understand better after completing this project is if/else statements and input validation. I learned how these are used to prevent invalid moves, such as selecting a square that is already occupied. I also learned the importance of breaking a large project into smaller steps and testing each feature before moving on to the next one. This makes it easier to identify and correct errors throughout the development process. Working with Claude helped me understand how AI can assist with writing code, explaining programming concepts, and identifying errors. However, I also learned that AI can make mistakes, so it is important to review its responses and test the application myself rather than assume everything is correct.
 
 ## 10. With one more week I would... (YOU)
-<!-- Ideas to react to (pick your own if you prefer): highlight the winning row (your stretch goal),
-a smarter computer that blocks or wins, partial-name search, a pop-up when saving fails. Which one, and why? -->
+If I had one more week to work on this project, I would improve the visual appearance of the game by highlighting the three winning squares. This would make it easier for players to recognize how they won. I would also improve the computer opponent by allowing it to recognize potential winning moves and block the player's winning moves instead of randomly selecting an available square. These improvements would make the application more visually appealing, interactive, and challenging for players.
 
 ## Notes: "In my words" explanations (YOU, optional, from /explain-it)
